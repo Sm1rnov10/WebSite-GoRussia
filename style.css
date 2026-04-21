@@ -1,0 +1,504 @@
+﻿/* =========================
+   БАЗА
+   ========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Times New Roman", serif;
+    background-color: #f2e7d3;
+    color: #333028;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* =========================
+   ШАПКА (все страницы)
+   ========================= */
+
+header {
+    background: #d9c7a3;
+    padding: 12px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 3px solid #000;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.top-nav a {
+    margin-right: 24px;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.top-nav a:last-child {
+    margin-right: 0;
+}
+
+.top-nav a.active {
+    border-bottom: 1px solid #333028;
+    padding-bottom: 2px;
+}
+
+/* =========================
+   ОБЩИЕ ЭЛЕМЕНТЫ
+   ========================= */
+
+main {
+    padding: 30px 40px 70px;
+}
+
+.page-title {
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.page-subtitle {
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.back-link {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.back-link a {
+    text-decoration: underline;
+}
+
+.stars {
+    color: #b8923b;
+}
+
+/* ---- Кнопки ---- */
+
+.btn {
+    display: inline-block;
+    padding: 8px 14px;
+    font-size: 11px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-align: center;
+}
+
+/* зелёная рамочная кнопка (как "забронировать", "выбрать номер", "показать номера") */
+.btn-outline {
+    background: transparent;
+    border: 1px solid #f7f2e8;
+    color: #f7f2e8;
+}
+
+.btn-outline:hover {
+    background: #f7f2e8;
+    color: #333028;
+}
+
+/* кнопки внутри светлого блока */
+.btn-light {
+    background: #5f6e60;
+    border: 1px solid #333028;
+    color: #f7f2e8;
+}
+
+.btn-light:hover {
+    background: #4b5950;
+}
+
+/* кнопка "Смотреть тур"*/
+.tour-btn,
+.tour-view-btn {
+    display: inline-block;
+    padding: 7px 14px;
+    font-size: 12px;
+    text-transform: uppercase;
+    background: #5f6e60;
+    color: #f7f2e8;
+    border: 1px solid #f7f2e8;
+    cursor: pointer;
+    text-align: center;
+}
+
+.tour-btn:hover,
+.tour-view-btn:hover {
+    background: #f7f2e8;
+    color: #333028;
+}
+
+/* кнопка "Показать свободные номера" */
+.show-rooms-btn {
+    width: 100%;
+    padding: 9px 0;
+    font-size: 12px;
+    text-transform: uppercase;
+    background: #5f6e60;
+    color: #f7f2e8;
+    border: 1px solid #f7f2e8;
+    cursor: pointer;
+    text-align: center;
+}
+
+.show-rooms-btn:hover {
+    background: #f7f2e8;
+    color: #333028;
+}
+
+/* =========================
+   ФУТЕР (общий)
+   ========================= */
+
+footer {
+    background: #667366;
+    color: #f7f2e8;
+    padding: 30px 60px 40px;
+    display: grid;
+    grid-template-columns: 1.1fr 1.1fr 0.8fr;
+    gap: 40px;
+    font-size: 13px;
+}
+
+footer h4 {
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 13px;
+}
+
+footer ul {
+    list-style: none;
+    line-height: 1.7;
+}
+
+.footer-column {
+    max-width: 260px;
+}
+
+.footer-column li {
+    margin-bottom: 3px;
+}
+
+.contacts p {
+    margin-bottom: 6px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid #f7f2e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+}
+
+.footer-logo {
+    align-self: center;
+    justify-self: end;
+    text-align: center;
+}
+
+.footer-logo-circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background-color: #f2e7d3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+/* =========================
+   ГЛАВНАЯ (index.html)
+   ========================= */
+.cities {
+    background-color: #f2e7d3;
+    padding: 30px 60px 40px;
+}
+
+.cities h2 {
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.cities-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.city-card {
+    background-color: #c0c5c1;
+    height: 150px;
+    border-bottom: 14px solid #cfa762;
+}
+
+.city-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+
+.tours-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.tour-card {
+    background-color: #f2e7d3;
+}
+
+.tour-card-inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1.4fr 0.9fr;
+    background: #d2d7d4;
+    border-bottom: 16px solid #cfa762;
+}
+
+.tour-image {
+    background-color: #c0c5c1;
+    height: 170px;
+    overflow: hidden;
+}
+
+.tour-main {
+    padding: 14px 16px;
+    background: linear-gradient(to right, #d2d7d4 0%, #ddc9a0 100%);
+    font-size: 13px;
+}
+
+.tour-main h2 {
+    text-transform: uppercase;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.tour-main p {
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.tour-meta {
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.tour-meta-list {
+    list-style: none;
+}
+
+.tour-meta-item {
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.tour-side {
+    background-color: #b6bbb7;
+    padding: 16px 14px;
+    font-size: 13px;
+}
+
+.tour-price {
+    font-size: 16px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.tour-side-line {
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+.hotel-card {
+    background: #e4d0aa;
+    margin-bottom: 32px;
+    padding: 18px 18px 22px;
+}
+
+.hotel-main {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 260px;
+    align-items: stretch;
+    column-gap: 16px;
+    margin-bottom: 14px;
+}
+
+.hotel-image {
+    background: #c0c5c7;
+    min-height: 170px;
+    overflow: hidden;
+}
+
+.hotel-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hotel-body {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.hotel-title {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.hotel-desc {
+    margin-bottom: 10px;
+}
+
+.hotel-tags-line {
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+.hotel-tags-line ul {
+    list-style: none;
+}
+
+.hotel-tags-line li {
+    display: inline-block;
+    margin-right: 14px;
+}
+
+.hotel-rating {
+    margin-top: 6px;
+    font-size: 11px;
+}
+
+.hotel-price-block {
+    background: #5f6e60;
+    color: #f7f2e8;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.hotel-price-block .price {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.hotel-price-block .sub {
+    margin-bottom: 10px;
+}
+
+.hotel-price-block .address {
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.choose-room-btn {
+    margin-top: 10px;
+    width: 100%;
+}
+
+
+/* =========================
+   АДАПТИВ
+   ========================= */
+
+@@media (max-width: 1000px) {
+    .page-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .tour-card-inner,
+    .hot-card-inner,
+    .hotel-main,
+    .room-card,
+    .tour-hero,
+    .tour-columns,
+    .hotel-brief,
+    .exc-main,
+    .exc-hero,
+    .exc-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .tour-side,
+    .hot-side,
+    .room-side,
+    .exc-price-block {
+        margin-top: 10px;
+    }
+}
+
+@@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        row-gap: 8px;
+    }
+
+    .top-nav a {
+        margin-right: 12px;
+        font-size: 12px;
+    }
+
+    main {
+        padding: 20px 14px 40px;
+    }
+
+    .hero,
+    .welcome {
+        grid-template-columns: 1fr;
+    }
+
+    .cities-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    footer {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-logo {
+        justify-self: flex-start;
+    }
+
+    .exc-submit {
+        width: 100%;
+    }
+}

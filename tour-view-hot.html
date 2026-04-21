@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>GoRussia — Просмотр тура</title>
+
+    <style>
+        .wrap {
+            padding: 30px 60px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .tour-container {
+            background: #e4d0aa;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 20px;
+        }
+
+        .tour-hero-image {
+            background: #c0c5c7;
+        }
+
+        .tour-hero-image img {
+            width: 100%;
+            height: auto;     
+            display: block;
+        }
+
+        .tour-info {
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .tour-section-title {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 16px;
+            text-transform: uppercase;
+            color: #444;
+        }
+
+        .price-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: #5f6e60;
+            color: #f4f1e8;
+        }
+
+        .price-value {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .button {
+            display: inline-block;
+            width: 100%;
+            padding: 10px 0;
+            background: #f7f2e8; /* тёмно-зелёный фон как на макете */
+            color: #000000; /* черный текст */
+            text-transform: uppercase;
+            font-size: 13px;
+            border: 1px solid #ffffff; /* белая рамка */
+            cursor: pointer;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="index.html">GoRussia</a></div>
+    <nav class="top-nav">
+        <a href="index.html">Главная</a>
+        <a href="tours.html">Подбор тура</a>
+        <a href="hotels.html">Отель</a>
+        <a href="excursions.html">Экскурсии</a>
+        <a href="hot.html" class="active">Горящие туры</a>
+    </nav>
+</header>
+
+<div class="wrap">
+
+    <h1>Новый год в сердце Кёнигсберга</h1>
+
+    <div class="tour-container">
+
+        <div class="tour-hero-image">
+            <img src="img/8.jpg" alt="Тур">
+        </div>
+
+        <div class="tour-info">
+
+            <div class="tour-section-title">Описание</div>
+            Прогулки по историческому центру Калининграда, собор Канта, ярмарки, праздничные улицы и атмосфера старой Европы.
+
+            <div class="tour-section-title">Продолжительность</div>
+            4 дня / 3 ночи
+
+            <div class="tour-section-title">Тип программы</div>
+            Экскурсионная программа
+
+            <div class="tour-section-title">Особенности</div>
+            Можно с детьми  
+            Комфортный темп, интересные маршруты
+
+            <div class="tour-section-title">Дата тура</div>
+            31 декабря – 3 января
+
+            <div class="price-box">
+                <div class="price-value">51 900 ₽</div>
+                <div>Цена фиксируется после бронирования</div>
+                <a href="booking.html" class="button">Забронировать</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <div>
+        <p>Популярные направления</p>
+        <ul>
+            <li>Москва</li>
+            <li>Санкт-Петербург</li>
+            <li>Алтай</li>
+            <li>Кавказ</li>
+            <li>Байкал</li>
+        </ul>
+    </div>
+
+    <div class="contacts">
+        <p>О компании</p>
+        <p>Телефон: +7&nbsp;999&nbsp;999-99-99</p>
+        <p>E-mail: info@gorussia.ru</p>
+        <p>Ежедневно: 10:00–20:00 по Москве</p>
+        <div class="social-icons">
+            <div class="icon">VK</div>
+            <div class="icon">TG</div>
+            <div class="icon">▶</div>
+        </div>
+    </div>
+
+    <div class="footer-logo">
+        <div class="footer-logo-circle">
+            GoRussia
+        </div>
+        <div>Путешествуйте по России с любовью</div>
+    </div>
+</footer>
+
+</body>
+</html>

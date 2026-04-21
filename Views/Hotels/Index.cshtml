@@ -1,0 +1,592 @@
+@model IEnumerable<MyTourSite.Models.Hotel>
+@{
+    ViewData["Title"] = "Отели";
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoRussia — Отели</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f7f2e8;
+        }
+        header, footer {
+            background: #2c3e2f;
+            color: #f7f2e8;
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo a { color: #f7f2e8; text-decoration: none; font-size: 24px; font-weight: bold; }
+        .top-nav a {
+            color: #f7f2e8;
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        .top-nav a.active { text-decoration: underline; }
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 60px;
+        }
+        .hotel-card {
+            background: white;
+            margin-bottom: 40px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .hotel-main {
+            display: grid;
+            grid-template-columns: 280px 1fr 220px;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .hotel-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .hotel-body { padding-right: 15px; }
+        .hotel-title { margin-top: 0; font-size: 24px; }
+        .hotel-desc { font-size: 14px; line-height: 1.4; }
+        .hotel-rating { margin-top: 10px; }
+        .hotel-price-block {
+            background: #b6bbb7;
+            padding: 15px;
+            text-align: center;
+        }
+        .price { font-size: 20px; font-weight: bold; margin-bottom: 5px; }
+        .sub { font-size: 12px; margin-bottom: 10px; }
+        .address { font-size: 11px; margin-top: 10px; }
+        .choose-room-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 0;
+            width: 100%;
+            border: 1px solid #2c3e2f;
+            background: transparent;
+            color: #2c3e2f;
+            cursor: pointer;
+            font-size: 12px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+        .hotel-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+        .hotel-tab {
+            border: none;
+            background: #5f6e60;
+            color: #f4f1e8;
+            padding: 10px 0;
+            font-size: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background 0.2s;
+        }
+        .hotel-tab:hover { background: #445048; }
+        .hotel-gallery {
+            width: 100%;
+            margin: 0 auto 20px;
+            padding: 20px;
+            background: #e8dcc0;
+            border: 4px solid #cfa762;
+            border-radius: 10px;
+            display: none;
+        }
+        .hotel-gallery--open { display: block; }
+        .gallery-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gallery-frame {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .gallery-image {
+            width: 100%;
+            max-width: 1000px;
+            height: auto;
+            display: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .gallery-image--active { display: block; }
+        .gallery-btn {
+            background: #5f6e60;
+            color: #fff;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+        .gallery-btn:hover { background: #445048; }
+        .gallery-btn--prev { left: 10px; }
+        .gallery-btn--next { right: 10px; }
+        .hotel-search {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .hotel-search input {
+            border: none;
+            background: #f6ebdd;
+            padding: 10px;
+            font-size: 12px;
+        }
+        .hotel-search button {
+            border: none;
+            background: #5f6e60;
+            color: #f4f1e8;
+            font-size: 12px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .rooms-result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f7f2e8;
+            border-radius: 8px;
+        }
+        .room-card-result {
+            border-bottom: 1px solid #ddd;
+            padding: 15px 0;
+        }
+        .room-header {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .room-header img {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .room-info { flex: 1; }
+        .room-price { font-weight: bold; font-size: 18px; color: #2c5e2e; }
+        .book-room-btn {
+            background: #5f6e60;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        /* Форма бронирования (выезжающая) */
+        .booking-form-container {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e4d0aa;
+            border-radius: 8px;
+            display: none;
+        }
+        .booking-form-container input, .booking-form-container textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: none;
+            background: #f6ebdd;
+        }
+        .booking-form-container button {
+            background: #2c3e2f;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+        .booking-form-container .cancel-btn {
+            background: #5f6e60;
+            margin-left: 10px;
+        }
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+        footer {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        footer ul { list-style: none; padding: 0; }
+        .footer-logo-circle {
+            background: #f7f2e8;
+            color: #2c3e2f;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        @@media (max-width: 960px) {
+            .hotel-main { grid-template-columns: 1fr; }
+            .hotel-tabs, .hotel-search { grid-template-columns: 1fr 1fr; row-gap: 6px; }
+            .room-header { flex-direction: column; text-align: center; }
+            header, footer { flex-direction: column; align-items: flex-start; }
+            footer { grid-template-columns: 1fr; text-align: center; }
+            main { padding: 20px; }
+        }
+        @@media (max-width: 600px) {
+            .hotel-tabs, .hotel-search { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="/">GoRussia</a></div>
+    <nav class="top-nav">
+        <a href="/">Главная</a>
+        <a href="/Tours">Подбор тура</a>
+        <a href="/Hotels" class="active">Отель</a>
+        <a href="/Excursions">Экскурсии</a>
+        <a href="/Hot">Горящие туры</a>
+    </nav>
+</header>
+
+<main>
+    @foreach (var hotel in Model)
+    {
+        <article class="hotel-card" data-hotel-id="@hotel.Id">
+            <div class="hotel-main">
+                <div class="hotel-image">
+                    <img src="@hotel.ImageUrl" alt="@hotel.Name">
+                </div>
+                <div class="hotel-body">
+                    <h2 class="hotel-title">@hotel.Name</h2>
+                    <p class="hotel-desc">@hotel.Description</p>
+                    <div>⭐ @hotel.Rating / 10 · @hotel.Tags</div>
+                    <div class="hotel-rating">Адрес: @hotel.Address</div>
+                </div>
+                <aside class="hotel-price-block">
+                    <div class="price">от @hotel.PriceFrom.ToString("N0") ₽</div>
+                    <div class="sub">за ночь</div>
+                    <button class="choose-room-btn">Выбрать номер</button>
+                </aside>
+            </div>
+
+            <div class="hotel-tabs">
+                <button class="hotel-tab photo-tab">ФОТО ОТЕЛЯ</button>
+                <button class="hotel-tab">ОТЗЫВЫ</button>
+                <button class="hotel-tab">НАШИ УСЛУГИ</button>
+                <button class="hotel-tab rooms-tab">ОБЗОР НОМЕРОВ</button>
+            </div>
+
+            <!-- Галерея отеля (заглушка) -->
+            <div class="hotel-gallery hotel-gallery--@hotel.Id">
+                <div class="gallery-wrapper">
+                    <button class="gallery-btn gallery-btn--prev">‹</button>
+                    <div class="gallery-frame">
+                        <img src="@hotel.ImageUrl" class="gallery-image gallery-image--active" alt="Отель вид 1">
+                        <img src="/img/hotel2.jpg" class="gallery-image" alt="Отель вид 2">
+                        <img src="/img/hotel3.jpg" class="gallery-image" alt="Отель вид 3">
+                    </div>
+                    <button class="gallery-btn gallery-btn--next">›</button>
+                </div>
+            </div>
+
+            <!-- Галерея номеров (заглушка) -->
+            <div class="hotel-gallery hotel-rooms-gallery--@hotel.Id">
+                <div class="gallery-wrapper">
+                    <button class="gallery-btn gallery-btn--prev">‹</button>
+                    <div class="gallery-frame">
+                        <img src="/img/10.jpg" class="gallery-image gallery-image--active" alt="Номер">
+                        <img src="/img/10.webp" class="gallery-image" alt="Номер">
+                        <img src="/img/10.jpeg" class="gallery-image" alt="Номер">
+                    </div>
+                    <button class="gallery-btn gallery-btn--next">›</button>
+                </div>
+            </div>
+
+            <!-- Форма поиска номеров -->
+            <div class="hotel-search">
+                <input type="date" class="checkin-date" placeholder="Дата заезда">
+                <input type="number" class="nights" min="1" placeholder="Длительность, ночей">
+                <input type="number" class="guests" min="1" placeholder="Кол-во гостей">
+                <button class="check-rooms-btn">Показать свободные номера</button>
+            </div>
+            <div class="rooms-result"></div>
+        </article>
+    }
+</main>
+
+<footer>
+    <div>
+        <p>Популярные направления</p>
+        <ul><li>Москва</li><li>Санкт-Петербург</li><li>Алтай</li><li>Кавказ</li><li>Байкал</li></ul>
+    </div>
+    <div class="contacts">
+        <p>О компании</p>
+        <p>Телефон: +7 999 999-99-99</p>
+        <p>E-mail: info@gorussia.ru</p>
+        <p>Ежедневно: 10:00–20:00 по Москве</p>
+    </div>
+    <div class="footer-logo">
+        <div class="footer-logo-circle">GoRussia</div>
+        <div>Путешествуйте по России с любовью</div>
+    </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function() {
+        // === ГАЛЕРЕИ (КАРУСЕЛИ) ===
+        function initGallery(galleryElement) {
+            if (!galleryElement.length) return;
+            var images = galleryElement.find('.gallery-image');
+            if (images.length === 0) return;
+            var prevBtn = galleryElement.find('.gallery-btn--prev');
+            var nextBtn = galleryElement.find('.gallery-btn--next');
+            var currentIndex = 0;
+            if (images.length <= 1) {
+                prevBtn.hide(); nextBtn.hide();
+                return;
+            } else {
+                prevBtn.show(); nextBtn.show();
+            }
+            function showImage(index) {
+                images.removeClass('gallery-image--active');
+                currentIndex = (index + images.length) % images.length;
+                images.eq(currentIndex).addClass('gallery-image--active');
+            }
+            prevBtn.off('click').on('click', function(e) {
+                e.preventDefault();
+                showImage(currentIndex - 1);
+            });
+            nextBtn.off('click').on('click', function(e) {
+                e.preventDefault();
+                showImage(currentIndex + 1);
+            });
+        }
+
+        $('.hotel-card').each(function() {
+            var card = $(this);
+            var hotelId = card.data('hotel-id');
+            initGallery(card.find('.hotel-gallery--' + hotelId));
+            initGallery(card.find('.hotel-rooms-gallery--' + hotelId));
+        });
+
+        $('.hotel-card').each(function() {
+            var card = $(this);
+            var hotelId = card.data('hotel-id');
+            var photoTab = card.find('.photo-tab');
+            var roomsTab = card.find('.rooms-tab');
+            var photoGallery = card.find('.hotel-gallery--' + hotelId);
+            var roomsGallery = card.find('.hotel-rooms-gallery--' + hotelId);
+
+            if (photoTab.length && photoGallery.length) {
+                photoTab.off('click').on('click', function() {
+                    roomsGallery.removeClass('hotel-gallery--open');
+                    photoGallery.toggleClass('hotel-gallery--open');
+                    if (photoGallery.hasClass('hotel-gallery--open')) {
+                        $('html, body').animate({ scrollTop: photoGallery.offset().top - 20 }, 300);
+                        initGallery(photoGallery);
+                    }
+                });
+            }
+            if (roomsTab.length && roomsGallery.length) {
+                roomsTab.off('click').on('click', function() {
+                    photoGallery.removeClass('hotel-gallery--open');
+                    roomsGallery.toggleClass('hotel-gallery--open');
+                    if (roomsGallery.hasClass('hotel-gallery--open')) {
+                        $('html, body').animate({ scrollTop: roomsGallery.offset().top - 20 }, 300);
+                        initGallery(roomsGallery);
+                    }
+                });
+            }
+        });
+
+        // === AJAX ПОИСК НОМЕРОВ ===
+        function checkRooms(card, checkinDate, nights, guests) {
+            var hotelId = card.data('hotel-id');
+            var resultContainer = card.find('.rooms-result');
+            resultContainer.html('<div style="text-align:center; padding:20px;">Проверка свободных номеров...</div>');
+            $.ajax({
+                url: '/Hotels/GetAvailableRooms',
+                type: 'GET',
+                data: { hotelId: hotelId, checkin: checkinDate, nights: nights, guests: guests },
+                success: function(rooms) {
+                    if (rooms.length === 0) {
+                        resultContainer.html('<div class="rooms-result">К сожалению, нет свободных номеров, подходящих под ваши требования.</div>');
+                        return;
+                    }
+                    var html = '<div class="rooms-result"><h4>Доступные номера</h4>';
+                    $.each(rooms, function(i, room) {
+                        html += `
+                            <div class="room-card-result" data-room-id="${room.id}" data-checkin="${room.checkinDate}" data-nights="${room.nights}" data-guests="${room.guests}">
+                                <div class="room-header">
+                                    <img src="${room.imageUrl}" alt="${room.type}">
+                                    <div class="room-info">
+                                        <strong>${room.type}</strong><br>
+                                        ${room.description}<br>
+                                        Вместимость: до ${room.capacity} чел.<br>
+                                        Оснащение: ${room.features}
+                                    </div>
+                                    <div class="room-price">${room.totalPrice.toLocaleString()} ₽</div>
+                                    <button type="button" class="book-room-btn">Забронировать</button>
+                                </div>
+                                <div class="booking-form-container">
+                                    <h4>Форма бронирования</h4>
+                                    <input type="text" class="guest-name" placeholder="Ваше имя *">
+                                    <input type="tel" class="phone" placeholder="Телефон *">
+                                    <input type="email" class="email" placeholder="Email *">
+                                    <textarea class="comment" rows="2" placeholder="Дополнительные пожелания"></textarea>
+                                    <div>
+                                        <button type="button" class="submit-booking">Подтвердить</button>
+                                        <button type="button" class="cancel-booking">Отмена</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                    resultContainer.html(html);
+                },
+                error: function() {
+                    resultContainer.html('<div class="rooms-result">Ошибка при загрузке данных. Попробуйте позже.</div>');
+                }
+            });
+        }
+
+        $('.hotel-card').each(function() {
+            var card = $(this);
+            card.find('.check-rooms-btn').off('click').on('click', function() {
+                var checkinDate = card.find('.checkin-date').val();
+                var nights = parseInt(card.find('.nights').val(), 10);
+                var guests = parseInt(card.find('.guests').val(), 10);
+                if (!checkinDate) { alert('Пожалуйста, выберите дату заезда.'); return; }
+                if (isNaN(nights) || nights < 1) { alert('Введите корректное количество ночей.'); return; }
+                if (isNaN(guests) || guests < 1) { alert('Введите количество гостей.'); return; }
+                checkRooms(card, checkinDate, nights, guests);
+            });
+        });
+
+        $('.choose-room-btn').off('click').on('click', function() {
+            var card = $(this).closest('.hotel-card');
+            var searchForm = card.find('.hotel-search');
+            if (searchForm.length) {
+                $('html, body').animate({ scrollTop: searchForm.offset().top - 20 }, 300);
+                searchForm.css('transition', 'background 0.3s');
+                searchForm.css('backgroundColor', '#f0e6d0');
+                setTimeout(function() { searchForm.css('backgroundColor', ''); }, 1000);
+            }
+        });
+
+        // === ОТОБРАЖЕНИЕ ФОРМЫ ПРИ НАЖАТИИ "ЗАБРОНИРОВАТЬ" (выезжает под карточкой) ===
+        $(document).on('click', '.book-room-btn', function() {
+            var container = $(this).closest('.room-card-result').find('.booking-form-container');
+            // Скрыть все другие формы
+            $('.booking-form-container').not(container).slideUp(200);
+            container.slideToggle(200);
+        });
+
+        // === ОТПРАВКА ФОРМЫ ЧЕРЕЗ AJAX ===
+        $(document).on('click', '.submit-booking', function() {
+            var container = $(this).closest('.booking-form-container');
+            var roomCard = container.closest('.room-card-result');
+            var roomId = roomCard.data('room-id');
+            var checkin = roomCard.data('checkin');
+            var nights = roomCard.data('nights');
+            var guests = roomCard.data('guests');
+
+            var guestName = container.find('.guest-name').val();
+            var phone = container.find('.phone').val();
+            var email = container.find('.email').val();
+            var comment = container.find('.comment').val();
+
+            if (!guestName || !phone || !email) {
+                alert("Пожалуйста, заполните все обязательные поля.");
+                return;
+            }
+
+            $.ajax({
+                url: '/Hotels/BookRoom',
+                type: 'POST',
+                data: {
+                    roomId: roomId,
+                    checkin: checkin,
+                    nights: nights,
+                    guests: guests,
+                    guestName: guestName,
+                    phone: phone,
+                    email: email,
+                    comment: comment
+                },
+                success: function(response) {
+                    if (response.success) {
+                        // Показываем сообщение об успехе вместо формы
+                        container.html('<div class="success-message">✅ ' + response.message + '</div>');
+                        setTimeout(function() {
+                            container.slideUp(200, function() {
+                                // Опционально: удалить карточку номера или очистить форму
+                                container.html(`
+                                    <h4>Форма бронирования</h4>
+                                    <input type="text" class="guest-name" placeholder="Ваше имя *">
+                                    <input type="tel" class="phone" placeholder="Телефон *">
+                                    <input type="email" class="email" placeholder="Email *">
+                                    <textarea class="comment" rows="2" placeholder="Дополнительные пожелания"></textarea>
+                                    <div>
+                                        <button type="button" class="submit-booking">Подтвердить</button>
+                                        <button type="button" class="cancel-booking">Отмена</button>
+                                    </div>
+                                `);
+                                container.hide();
+                            });
+                        }, 3000);
+                    } else {
+                        alert("Ошибка: " + response.message);
+                    }
+                },
+                error: function() {
+                    alert("Произошла ошибка при отправке запроса.");
+                }
+            });
+        });
+
+        // Отмена бронирования (скрыть форму)
+        $(document).on('click', '.cancel-booking', function() {
+            $(this).closest('.booking-form-container').slideUp(200);
+        });
+    });
+</script>
+</body>
+</html>

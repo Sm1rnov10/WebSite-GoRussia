@@ -1,0 +1,159 @@
+@model IEnumerable<MyTourSite.Models.HotTour>
+@{
+    ViewData["Title"] = "Горящие туры";
+    var search = ViewBag.Search as string;
+    var sortBy = ViewBag.SortBy as string;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoRussia — Горящие туры</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f9f9f9;
+        }
+        header, footer {
+            background: #2c3e2f;
+            color: #f7f2e8;
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo a { color: #f7f2e8; text-decoration: none; font-size: 24px; font-weight: bold; }
+        .top-nav a {
+            color: #f7f2e8;
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        .top-nav a.active { text-decoration: underline; }
+        main { max-width: 1400px; margin: 0 auto; padding: 30px 60px; }
+        .hot-tools {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .hot-card {
+            background: #e4d0aa;
+            margin-bottom: 25px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 200px 1fr 200px;
+            gap: 20px;
+        }
+        .hot-image img { width: 100%; height: 150px; object-fit: cover; }
+        .hot-price-current { font-size: 20px; font-weight: bold; color: #d9534f; }
+        .hot-price-old { text-decoration: line-through; font-size: 14px; }
+        .hot-btn {
+            display: inline-block;
+            margin-top: 10px;
+            background: #2c3e2f;
+            color: white;
+            padding: 6px 12px;
+            text-decoration: none;
+        }
+        footer {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        footer ul { list-style: none; padding: 0; }
+        .footer-logo-circle {
+            background: #f7f2e8;
+            color: #2c3e2f;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        @@media (max-width: 960px) {
+            .hot-card { grid-template-columns: 1fr; }
+            header, footer { flex-direction: column; align-items: flex-start; }
+            footer { grid-template-columns: 1fr; text-align: center; }
+            main { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="/">GoRussia</a></div>
+    <nav class="top-nav">
+        <a href="/">Главная</a>
+        <a href="/Tours">Подбор тура</a>
+        <a href="/Hotels">Отель</a>
+        <a href="/Excursions">Экскурсии</a>
+        <a href="/Hot" class="active">Горящие туры</a>
+    </nav>
+</header>
+
+<main>
+    <h1>Горящие туры</h1>
+    <div class="hot-tools">
+        <form method="get">
+            <input type="text" name="search" value="@search" placeholder="Поиск тура" />
+            <select name="sortBy">
+                <option value="discount" selected="@(sortBy=="discount")">По скидке</option>
+                <option value="price" selected="@(sortBy=="price")">По цене</option>
+                <option value="date" selected="@(sortBy=="date")">По дате выезда</option>
+            </select>
+            <button type="submit">Применить</button>
+        </form>
+    </div>
+
+    <div class="hot-list">
+        @foreach (var tour in Model)
+        {
+            <div class="hot-card">
+                <div class="hot-image"><img src="@tour.ImageUrl" alt="@tour.Title"></div>
+                <div>
+                    <h2>@tour.Title</h2>
+                    <p>@tour.Description</p>
+                    <div>@tour.Duration дня · @tour.MetaType</div>
+                    <div>Дата выезда: @tour.DepartureDate.ToString("dd.MM.yyyy") · Осталось @tour.RemainingSeats мест</div>
+                </div>
+                <div>
+                    <div class="hot-price-current">@tour.Price.ToString("N0") ₽</div>
+                    <div class="hot-price-old">@tour.OldPrice.ToString("N0") ₽</div>
+                    <div>Скидка @tour.DiscountPercent%</div>
+                    <a href="/Hot/Details/@tour.Id" class="hot-btn">Смотреть тур</a>
+                </div>
+            </div>
+        }
+    </div>
+</main>
+
+<footer>
+    <div>
+        <p>Популярные направления</p>
+        <ul><li>Москва</li><li>Санкт-Петербург</li><li>Алтай</li><li>Кавказ</li><li>Байкал</li></ul>
+    </div>
+    <div class="contacts">
+        <p>О компании</p>
+        <p>Телефон: +7 999 999-99-99</p>
+        <p>E-mail: info@gorussia.ru</p>
+        <p>Ежедневно: 10:00–20:00 по Москве</p>
+    </div>
+    <div class="footer-logo">
+        <div class="footer-logo-circle">GoRussia</div>
+        <div>Путешествуйте по России с любовью</div>
+    </div>
+</footer>
+
+</body>
+</html>

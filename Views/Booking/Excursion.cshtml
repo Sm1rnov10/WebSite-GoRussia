@@ -1,0 +1,139 @@
+@model MyTourSite.Models.Excursion
+@{
+    ViewData["Title"] = "Бронирование экскурсии";
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoRussia — Бронирование экскурсии</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f9f9f9;
+        }
+        header, footer {
+            background: #2c3e2f;
+            color: #f7f2e8;
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo a { color: #f7f2e8; text-decoration: none; font-size: 24px; font-weight: bold; }
+        .top-nav a {
+            color: #f7f2e8;
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        main { max-width: 1400px; margin: 0 auto; padding: 30px 60px; }
+        .booking-form {
+            background: #e4d0aa;
+            padding: 20px;
+            max-width: 600px;
+        }
+        .booking-form input, .booking-form select, .booking-form textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: none;
+            background: #f6ebdd;
+        }
+        .booking-form button {
+            background: #2c3e2f;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+        footer {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        footer ul { list-style: none; padding: 0; }
+        .footer-logo-circle {
+            background: #f7f2e8;
+            color: #2c3e2f;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        @@media (max-width: 960px) {
+            header, footer { flex-direction: column; align-items: flex-start; }
+            footer { grid-template-columns: 1fr; text-align: center; }
+            main { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="/">GoRussia</a></div>
+    <nav class="top-nav">
+        <a href="/">Главная</a>
+        <a href="/Tours">Подбор тура</a>
+        <a href="/Hotels">Отель</a>
+        <a href="/Excursions" class="active">Экскурсии</a>
+        <a href="/Hot">Горящие туры</a>
+    </nav>
+</header>
+
+<main>
+    <p><a href="/Excursions">← Вернуться к экскурсиям</a></p>
+    <h1>Бронирование: @Model.Title</h1>
+    <div class="booking-form">
+        <form method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <label>Ваше имя*</label>
+            <input type="text" name="GuestName" required />
+            <label>Телефон*</label>
+            <input type="tel" name="Phone" required />
+            <label>Email*</label>
+            <input type="email" name="Email" required />
+            <label>Количество взрослых*</label>
+            <input type="number" name="adults" min="1" value="1" required />
+            <label>Количество детей</label>
+            <input type="number" name="children" min="0" value="0" />
+            <label>Дата экскурсии*</label>
+            <input type="date" name="date" required />
+            <label>Дополнительные пожелания</label>
+            <textarea name="Comment" rows="3"></textarea>
+            <button type="submit">Отправить заявку</button>
+        </form>
+    </div>
+</main>
+
+<footer>
+    <div>
+        <p>Популярные направления</p>
+        <ul><li>Москва</li><li>Санкт-Петербург</li><li>Алтай</li><li>Кавказ</li><li>Байкал</li></ul>
+    </div>
+    <div class="contacts">
+        <p>О компании</p>
+        <p>Телефон: +7 999 999-99-99</p>
+        <p>E-mail: info@gorussia.ru</p>
+        <p>Ежедневно: 10:00–20:00 по Москве</p>
+    </div>
+    <div class="footer-logo">
+        <div class="footer-logo-circle">GoRussia</div>
+        <div>Путешествуйте по России с любовью</div>
+    </div>
+</footer>
+
+</body>
+</html>

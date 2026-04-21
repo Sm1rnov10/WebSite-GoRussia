@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>GoRussia — Новый год в сердце Кёнигсберга</title>
+    <style>
+ 
+        /* КОНТЕНТ */
+        main {
+            padding: 26px 40px 70px;
+        }
+
+        .breadcrumbs {
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .breadcrumbs a {
+            text-decoration: underline;
+        }
+
+        .tour-title {
+            font-size: 26px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .tour-subtitle {
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .tour-hero {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .tour-hero-image {
+            background: #c0c5c7;
+        }
+
+        .tour-hero-image img {
+            width: 100%;
+            height: auto;     
+            display: block;
+        }
+
+        .tour-hero-side {
+            background: #5f6e60;
+            color: #f7f2e8;
+            padding: 16px 18px;
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tour-price-main {
+            font-size: 22px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .tour-price-old {
+            font-size: 11px;
+            text-decoration: line-through;
+            opacity: 0.9;
+        }
+
+        .tour-hero-line {
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .tour-hero-list {
+            margin-top: 8px;
+            padding-left: 18px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .tour-hero-button {
+            margin-top: 14px;
+            padding: 8px 0;
+            border: 1px solid #f7f2e8;
+            background: transparent;
+            color: #f7f2e8;
+            text-transform: uppercase;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .tour-hero-button:hover {
+            background: #f7f2e8;
+            color: #333028;
+        }
+
+        /* БЛОКИ С ИНФО */
+        .tour-columns {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 26px;
+            margin-bottom: 30px;
+        }
+
+        .tour-block {
+            background: #e4d0aa;
+            padding: 16px 18px 18px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .tour-block h2 {
+            font-size: 15px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .tour-block ul {
+            margin-left: 18px;
+            margin-bottom: 8px;
+        }
+
+        .tour-block li {
+            margin-bottom: 4px;
+        }
+
+        .tour-program-day {
+            margin-bottom: 10px;
+        }
+
+        .tour-program-day-title {
+            font-weight: 600;
+        }
+
+        .tour-extra {
+            background: #e4d0aa;
+            padding: 16px 18px 18px;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .tour-extra h2 {
+            font-size: 15px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .tour-back {
+            font-size: 13px;
+        }
+
+        .tour-back a {
+            text-decoration: underline;
+        }
+        @@media (max-width: 960px) {
+            .tour-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .tour-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @@media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                row-gap: 8px;
+            }
+
+            .top-nav a {
+                margin-right: 12px;
+                font-size: 12px;
+            }
+
+            main {
+                padding: 20px 14px 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="index.html">GoRussia</a></div>
+    <nav class="top-nav">
+        <a href="index.html">Главная</a>
+        <a href="tours.html" class="active">Подбор тура</a>
+        <a href="hotels.html">Отель</a>
+        <a href="excursions.html">Экскурсии</a>
+        <a href="hot.html">Горящие туры</a>
+    </nav>
+</header>
+
+<main>
+    <div class="breadcrumbs">
+        <a href="index.html">Главная</a> → <a href="tours.html">Туры по России</a> → Новый год в сердце Кёнигсберга
+    </div>
+
+    <h1 class="tour-title">Новый год в сердце Кёнигсберга</h1>
+    <p class="tour-subtitle">
+        Экскурсионный тур на новогодние праздники с проживанием в центре Калининграда,
+        праздничной атмосферой европейского города и насыщенной программой.
+    </p>
+
+    <div class="tour-hero">
+        <div class="tour-hero-image">
+            <img src="img/8.jpg" alt="Новый год в сердце Кёнигсберга">
+        </div>
+
+        <aside class="tour-hero-side">
+            <div>
+                <p class="tour-price-main">51 900 ₽</p>
+                <p class="tour-price-old">58 900 ₽</p>
+                <p class="tour-hero-line">4 дня / 3 ночи · выезд 31 декабря</p>
+                <p class="tour-hero-line">Город вылета: Москва (возможны доплаты из других городов)</p>
+
+                <ul class="tour-hero-list">
+                    <li>Проживание в отеле 3★ в центре города</li>
+                    <li>Завтраки «шведский стол»</li>
+                    <li>Все экскурсии по программе с гидом</li>
+                    <li>Трансферы из аэропорта и обратно</li>
+                </ul>
+            </div>
+
+            <button class="tour-hero-button" type="button">
+                Забронировать тур
+            </button>
+        </aside>
+    </div>
+
+    <div class="tour-columns">
+        <article class="tour-block">
+            <h2>Программа по дням</h2>
+
+            <div class="tour-program-day">
+                <p class="tour-program-day-title">День 1. Прилет и знакомство с городом</p>
+                <p>
+                    Встреча в аэропорту, трансфер в отель, размещение. Обзорная экскурсия по Калининграду,
+                    набережная, рыбная деревня и Кафедральный собор. Вечером — свободное время и прогулка
+                    по рождественской ярмарке.
+                </p>
+            </div>
+
+            <div class="tour-program-day">
+                <p class="tour-program-day-title">День 2. Куршская коса и Балтийское море</p>
+                <p>
+                    Поездка на Куршскую косу: смотровые площадки, песчаные дюны и Лебяжье озеро.
+                    Обед в кафе на побережье, возвращение в город. Вечером — подготовка к встрече Нового года.
+                </p>
+            </div>
+
+            <div class="tour-program-day">
+                <p class="tour-program-day-title">День 3. Янтарь и старый Кёнигсберг</p>
+                <p>
+                    Посещение янтарного музея, прогулка по старым кварталам, свободное время
+                    для самостоятельных покупок и кафе. По желанию можно заказать дополнительную экскурсию.
+                </p>
+            </div>
+
+            <div class="tour-program-day">
+                <p class="tour-program-day-title">День 4. Свободное время и вылет домой</p>
+                <p>
+                    Завтрак, прогулка по центру, покупка сувениров. Трансфер в аэропорт и вылет домой.
+                </p>
+            </div>
+        </article>
+
+        <aside class="tour-block">
+            <h2>Что включено</h2>
+                <p>Проживание в отеле 3★ (двухместное размещение)</p>
+                <p>Завтраки по системе «шведский стол»</p>
+                <p>Экскурсии и входные билеты по программе</p>
+                <p>Услуги лицензированного гида</p>
+                <p>Трансфер аэропорт–отель–аэропорт</p>
+
+            <h2>Что не включено</h2>
+                <p>Авиабилеты до Калининграда и обратно</p>
+                <p>Новогодний банкет (по желанию, оплачивается отдельно)</p>
+                <p>Личные расходы, кафе и сувениры</p>
+
+            <h2>Полезная информация</h2>
+                <p>Рекомендуем тёплую одежду и удобную обувь</p>
+                <p>Тур подходит для семей с детьми от 6 лет</p>
+                <p>Для бронирования понадобится паспорт и предоплата</p>
+        </aside>
+    </div>
+
+    <div class="tour-extra">
+        <h2>Отзывы и рекомендации</h2>
+        <p>
+            Этот тур выбирают те, кто хочет совместить атмосферу европейского Нового года с комфортом
+            путешествия внутри России. По отзывам, особенно запоминаются прогулки по Куршской косе,
+            праздничные ярмарки и мягкий климат Балтики.
+        </p>
+    </div>
+
+    <p class="tour-back">
+        ← <a href="tours.html">Вернуться к списку туров</a>
+    </p>
+</main>
+
+<footer>
+    <div class="footer-column">
+        <p>Популярные направления</p>
+        <ul>
+            <li>Москва</li>
+            <li>Санкт-Петербург</li>
+            <li>Алтай</li>
+            <li>Кавказ</li>
+        </ul>
+    </div>
+
+    <div class="footer-column">
+        <p>О компании</p>
+        <p>+7 (999) 999-99-99<br>Ежедневно с 9:00 до 21:00</p>
+    </div>
+
+    <div class="footer-column">
+        <p>Информация</p>
+        <ul>
+            <li><a href="#">Отзывы</a></li>
+            <li><a href="#">Новости</a></li>
+        </ul>
+    </div>
+</footer>
+
+</body>
+</html>

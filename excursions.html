@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>GoRussia — Экскурсии</title>
+
+    <style>
+        /* КОНТЕНТ */
+
+        main {
+            padding: 26px 40px 70px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        /* КАРТОЧКА ЭКСКУРСИИ */
+
+        .exc-card {
+            background: #e4d0aa;
+            margin-bottom: 32px;
+            padding: 18px 18px 22px;
+        }
+
+        .exc-main {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 260px;
+            column-gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        .exc-image {
+            width: 100%;
+            height: 100%;
+            min-height: 170px;
+            overflow: hidden;
+            background: #c0c5c7;
+        }
+
+        .exc-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .exc-body {
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .exc-title {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .exc-desc {
+            margin-bottom: 10px;
+        }
+
+        .exc-tags-line {
+            margin-top: 4px;
+            font-size: 12px;
+        }
+
+        .exc-tags-line ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .exc-tags-line li {
+            display: inline-block;
+            margin-right: 14px;
+        }
+
+        .exc-rating {
+            margin-top: 6px;
+            font-size: 11px;
+        }
+
+        .stars {
+            color: #b8923b;
+        }
+
+        .exc-price-block {
+            background: #5f6e60;
+            color: #f4f1e8;
+            padding: 14px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+
+        .exc-price-block-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .exc-price-sub {
+            margin-bottom: 6px;
+        }
+
+        .exc-price-info {
+            font-size: 11px;
+        }
+
+        .exc-price-block button {
+            margin-top: 10px;
+            padding: 7px 0;
+            width: 100%;
+            border: 1px solid #f4f1e8;
+            background: transparent;
+            color: #f4f1e8;
+            cursor: pointer;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+        .exc-book-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 7px 0;
+            border: 1px solid #f7f2e8;
+            background: transparent;
+            color: #f7f2e8;
+            text-transform: uppercase;
+            font-size: 11px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .exc-book-btn:hover {
+            background: #f7f2e8;
+            color: #333028;
+        }
+
+        @@media (max-width: 960px) {
+            .exc-main {
+                grid-template-columns: 1fr;
+            }
+
+            .exc-price-block {
+                margin-top: 10px;
+            }
+
+            .exc-tabs,
+            .exc-search {
+                grid-template-columns: 1fr 1fr;
+                row-gap: 6px;
+            }
+        }
+
+        @@media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                row-gap: 8px;
+            }
+
+            .top-nav a {
+                margin-right: 12px;
+                font-size: 12px;
+            }
+
+            main {
+                padding: 20px 14px 40px;
+            }
+
+            .exc-card {
+                padding: 14px;
+            }
+
+            .exc-tabs,
+            .exc-search {
+                grid-template-columns: 1fr;
+            }
+        }
+        .more-exc-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 24px;
+
+            font-size: 14px;
+            text-transform: uppercase;
+            cursor: pointer;
+
+            background: #5f6e60;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+
+            transition: background 0.2s;
+        }
+
+        .more-exc-btn:hover {
+            background: #445048;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="index.html">GoRussia</a></div>
+    <nav class="top-nav">
+        <a href="index.html">Главная</a>
+        <a href="tours.html">Подбор тура</a>
+        <a href="hotels.html">Отель</a>
+        <a href="excursions.html" class="active">Экскурсии</a>
+        <a href="hot.html">Горящие туры</a>
+    </nav>
+</header>
+
+<main>
+    <h1 class="page-title">Экскурсии</h1>
+
+    <!-- ЭКСКУРСИЯ 1 -->
+    <article class="exc-card">
+        <div class="exc-main">
+            <div class="exc-image">
+                <img src="img/7.jpg" alt="Обзорная экскурсия по Сочи">
+            </div>
+
+            <div class="exc-body">
+                <h2 class="exc-title">Обзорная экскурсия по Сочи</h2>
+                <p class="exc-desc">
+                    Классический маршрут по главным достопримечательностям города: Морской вокзал,
+                    набережная, парк «Ривьера», Зимний театр и лучшие смотровые площадки. Во время
+                    прогулки вы узнаете историю курорта, сделаете фото на фоне моря и увидите,
+                    как город изменился после Олимпиады.
+                </p>
+
+                <div class="exc-tags-line">
+                    <ul>
+                        <li>⏱ 4 часа</li>
+                        <li>Автобусно-пешеходная</li>
+                        <li>Можно с детьми</li>
+                    </ul>
+                </div>
+                <div class="exc-tags-line">
+                    <ul>
+                        <li>Языки: RU, EN</li>
+                        <li>Группа до 25 человек</li>
+                    </ul>
+                </div>
+
+                <div class="exc-rating">
+                    <p>Рейтинг: 4,8 / 5</p>
+                    <p class="stars">★★★★★</p>
+                </div>
+            </div>
+
+            <aside class="exc-price-block">
+                <div>
+                    <p class="exc-price-block-title">от 2 500 ₽</p>
+                    <p class="exc-price-sub">за человека</p>
+                    <p class="exc-price-info">
+                        Выезд ежедневно утром и вечером, сбор группы у Морского вокзала.
+                    </p>
+                </div>
+                <a href="excursion-booking.html" class="exc-book-btn">Забронировать</a>
+            </aside>
+        </div>
+    </article>
+
+    <!-- ЭКСКУРСИЯ 2 -->
+    <article class="exc-card">
+        <div class="exc-main">
+            <div class="exc-image">
+                <img src="img/8.webp" alt="Красная Поляна и Роза Хутор">
+            </div>
+
+            <div class="exc-body">
+                <h2 class="exc-title">Красная Поляна и Роза Хутор</h2>
+                <p class="exc-desc">
+                    Поездка в горы с посещением посёлка Красная Поляна и курорта «Роза Хутор».
+                    Подъём по канатной дороге (за доп. плату), прогулка по набережной реки Мзымта,
+                    смотровые площадки с панорамными видами и рассказ гида об олимпийской истории.
+                </p>
+
+                <div class="exc-tags-line">
+                    <ul>
+                        <li>⏱ 8 часов</li>
+                        <li>Автобусная</li>
+                        <li>Для всей семьи</li>
+                    </ul>
+                </div>
+                <div class="exc-tags-line">
+                    <ul>
+                        <li>Языки: RU</li>
+                        <li>Группа до 40 человек</li>
+                    </ul>
+                </div>
+
+                <div class="exc-rating">
+                    <p>Рейтинг: 4,9 / 5</p>
+                    <p class="stars">★★★★★</p>
+                </div>
+            </div>
+
+            <aside class="exc-price-block">
+                <div>
+                    <p class="exc-price-block-title">от 3 900 ₽</p>
+                    <p class="exc-price-sub">за человека</p>
+                    <p class="exc-price-info">
+                        Отправление из Адлера и центра Сочи, возможен трансфер от отеля.
+                    </p>
+                </div>
+                <a href="excursion-booking.html" class="exc-book-btn">Забронировать</a>
+            </aside>
+        </div>
+    </article>
+
+    <!-- ЭКСКУРСИЯ 3 -->
+    <article class="exc-card">
+        <div class="exc-main">
+            <div class="exc-image">
+                <img src="img/9.webp" alt="33 водопада и Форелевое хозяйство">
+            </div>
+
+            <div class="exc-body">
+                <h2 class="exc-title">33 водопада и Форелевое хозяйство</h2>
+                <p class="exc-desc">
+                    Живописный маршрут по ущелью реки Шахе: каскад из 33 водопадов, подвесные мостики,
+                    чистый горный воздух и дегустация местного мёда, сыра и вина. По пути заезд
+                    на форелевое хозяйство с возможностью попробовать свежую рыбу.
+                </p>
+
+                <div class="exc-tags-line">
+                    <ul>
+                        <li>⏱ 6 часов</li>
+                        <li>Джип-тур</li>
+                        <li>Активный отдых</li>
+                    </ul>
+                </div>
+                <div class="exc-tags-line">
+                    <ul>
+                        <li>Языки: RU</li>
+                        <li>Небольшие группы до 10 человек</li>
+                    </ul>
+                </div>
+
+                <div class="exc-rating">
+                    <p>Рейтинг: 4,7 / 5</p>
+                    <p class="stars">★★★★☆</p>
+                </div>
+            </div>
+
+            <aside class="exc-price-block">
+                <div>
+                    <p class="exc-price-block-title">от 3 200 ₽</p>
+                    <p class="exc-price-sub">за человека</p>
+                    <p class="exc-price-info">
+                        Рекомендуем удобную обувь и сменную одежду для купания в тёплое время года.
+                    </p>
+                </div>
+                <a href="excursion-booking.html" class="exc-book-btn">Забронировать</a>
+            </aside>
+        </div>
+    </article>
+    <button id="show-more-excursions" class="more-exc-btn">
+        Показать ещё экскурсии
+    </button>
+</main>
+<footer>
+    <div>
+        <p>Популярные направления</p>
+        <ul>
+            <li>Москва</li>
+            <li>Санкт-Петербург</li>
+            <li>Алтай</li>
+            <li>Кавказ</li>
+            <li>Байкал</li>
+        </ul>
+    </div>
+
+    <div class="contacts">
+        <p>О компании</p>
+        <p>Телефон: +7&nbsp;999&nbsp;999-99-99</p>
+        <p>E-mail: info@gorussia.ru</p>
+        <p>Ежедневно: 10:00–20:00 по Москве</p>
+        <div class="social-icons">
+            <div class="icon">VK</div>
+            <div class="icon">TG</div>
+            <div class="icon">▶</div>
+        </div>
+    </div>
+
+    <div class="footer-logo">
+        <div class="footer-logo-circle">
+            GoRussia
+        </div>
+        <div>Путешествуйте по России с любовью</div>
+    </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const items = document.querySelectorAll(".exc-card");
+    const btn = document.getElementById("show-more-excursions");
+
+    if (items.length <= 1) {
+        btn.style.display = "none";
+        return;
+    }
+
+    // Скрываем всё, кроме первой
+    items.forEach((item, index) => {
+        if (index > 0) item.style.display = "none";
+    });
+
+    let shown = 1;                
+    const portion = 1;            
+
+    btn.addEventListener("click", () => {
+        const next = shown + portion;
+
+        for (let i = shown; i < next && i < items.length; i++) {
+            items[i].style.display = "grid";   
+        }
+
+        shown = next;
+
+        // Когда все открыты — скрываем кнопку
+        if (shown >= items.length) {
+            btn.style.display = "none";
+        }
+    });
+});
+</script>
+
+</body>
+</html>

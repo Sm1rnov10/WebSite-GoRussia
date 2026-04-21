@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>GoRussia — Горящие туры</title>
+    <style>
+        /* КОНТЕНТ */
+
+        main {
+            padding: 30px 40px 70px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .hot-subtitle {
+            font-size: 14px;
+            max-width: 520px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .hot-notice {
+            background: #667366;
+            color: #f7f2e8;
+            padding: 12px 16px;
+            font-size: 13px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hot-notice-text {
+            max-width: 70%;
+        }
+
+        .hot-notice-label {
+            padding: 6px 12px;
+            border: 1px solid #f7f2e8;
+            text-transform: uppercase;
+            font-size: 11px;
+        }
+
+        .hot-tools {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .hot-sort {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hot-sort-title {
+            font-weight: 600;
+        }
+
+        .hot-sort-list {
+            list-style: none;
+            display: flex;
+            gap: 10px;
+        }
+
+        .hot-sort-button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .hot-sort-button-active {
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .hot-search {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .hot-search input {
+            padding: 6px 8px;
+            border: 1px solid #b0a08a;
+            border-right: none;
+            width: 220px;
+            font-size: 12px;
+            text-transform: uppercase;
+            background: #f6ebdd;
+        }
+
+        .hot-search button {
+            border: 1px solid #b0a08a;
+            background: #e4d0aa;
+            width: 34px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* СПИСОК ТУРОВ */
+
+        .hot-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .hot-card {
+            background: #e4d0aa;
+            padding: 16px 18px 20px;
+        }
+
+        .hot-card-inner {
+            display: grid;
+            grid-template-columns: 1.1fr 1.4fr 0.9fr;
+            column-gap: 16px;
+        }
+
+        .hot-image {
+            background: #c0c5c7;
+            height: 170px;
+            overflow: hidden;
+        }
+
+        .hot-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hot-main {
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .hot-title {
+            text-transform: uppercase;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .hot-desc {
+            margin-bottom: 8px;
+        }
+
+        .hot-meta {
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .hot-meta-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .hot-meta-item {
+            display: inline-block;
+            margin-right: 12px;
+        }
+
+        .hot-timer {
+            font-size: 11px;
+            color: #7a3b20;
+            font-weight: 600;
+        }
+
+        .hot-side {
+            background: #5f6e60;
+            color: #f7f2e8;
+            padding: 12px 12px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+
+        .hot-price-block {
+            margin-bottom: 10px;
+        }
+
+        .hot-price-current {
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .hot-price-old {
+            font-size: 11px;
+            text-decoration: line-through;
+            opacity: 0.8;
+        }
+
+        .hot-discount {
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        .hot-side-info {
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .hot-side button {
+            margin-top: 10px;
+            padding: 6px 0;
+            border: 1px solid #f7f2e8;
+            background: transparent;
+            color: #f7f2e8;
+            text-transform: uppercase;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .hot-side button:hover {
+            background: #f7f2e8;
+            color: #333028;
+        }
+
+        @@media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                row-gap: 8px;
+            }
+
+            .top-nav a {
+                margin-right: 12px;
+                font-size: 12px;
+            }
+
+            main {
+                padding: 20px 14px 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="index.html">GoRussia</a></div>
+    <nav class="top-nav">
+        <a href="index.html">Главная</a>
+        <a href="tours.html">Подбор тура</a>
+        <a href="hotels.html">Отель</a>
+        <a href="excursions.html">Экскурсии</a>
+        <a href="hot.html" class="active">Горящие туры</a>
+    </nav>
+</header>
+
+<main>
+    <h1 class="page-title">Горящие туры</h1>
+    <p class="hot-subtitle">
+        Здесь собраны предложения с ближайшими датами выезда и специальной стоимостью.
+        Количество мест ограничено, цена может меняться в любую минуту.
+    </p>
+
+    <div class="hot-notice">
+        <p class="hot-notice-text">
+            Обновление списка происходит ежедневно. Если вы видите подходящий тур — лучше бронировать его сразу,
+            чтобы зафиксировать цену и место в группе.
+        </p>
+        <div class="hot-notice-label">спецпредложения</div>
+    </div>
+
+    <div class="hot-tools">
+        <div class="hot-sort">
+            <div class="hot-sort-title">Сортировать по:</div>
+            <ul class="hot-sort-list">
+                <li><button type="button" class="hot-sort-button hot-sort-button-active">скидке</button></li>
+                <li><button type="button" class="hot-sort-button">дате выезда</button></li>
+                <li><button type="button" class="hot-sort-button">цене</button></li>
+            </ul>
+        </div>
+        <form class="hot-search" action="#" method="get">
+            <input type="text" name="q" placeholder="Поиск по названию">
+            <button type="submit">🔍</button>
+        </form>
+    </div>
+
+    <div class="hot-list">
+
+        <!-- Тур 1 -->
+        <article class="hot-card">
+            <div class="hot-card-inner">
+                <div class="hot-image">
+                    <!-- замените картинку по желанию -->
+                    <img src="img/8.jpg" alt="Калининград, новогодний тур">
+                </div>
+
+                <div class="hot-main">
+                    <h2 class="hot-title">Новый год в сердце Кёнигсберга</h2>
+                    <p class="hot-desc">
+                        Вылет уже через несколько дней. Прогулки по историческому центру Калининграда,
+                        собор Канта, праздничные ярмарки и встреча Нового года в атмосфере старой Европы.
+                    </p>
+                    <div class="hot-meta">
+                        <ul class="hot-meta-list">
+                            <li class="hot-meta-item">4 дня / 3 ночи</li>
+                            <li class="hot-meta-item">Экскурсионная программа</li>
+                            <li class="hot-meta-item">Можно с детьми</li>
+                        </ul>
+                    </div>
+                    <p class="hot-timer">До выезда осталось 3 дня</p>
+                </div>
+
+                <aside class="hot-side">
+                    <div class="hot-price-block">
+                        <p class="hot-price-current">51 900 ₽</p>
+                        <p class="hot-price-old">58 900 ₽</p>
+                        <p class="hot-discount">Скидка 7 000 ₽ при бронировании сегодня</p>
+                        <p class="hot-side-info">Вылет: 31 декабря, из Москвы</p>
+                    </div>
+                    <a href="tour-view-hot.html" class="tour-btn">Смотреть тур</a>
+                </aside>
+            </div>
+        </article>
+
+        <!-- Тур 2 -->
+        <article class="hot-card">
+            <div class="hot-card-inner">
+                <div class="hot-image">
+                    <img src="img/9.jpg" alt="Байкал, зимний тур">
+                </div>
+
+                <div class="hot-main">
+                    <h2 class="hot-title">Ледяной Байкал: кристальный лёд и сопки</h2>
+                    <p class="hot-desc">
+                        Зимний тур на Байкал с катанием по льду, поездкой на Хобой и посещением ледяных
+                        гротов. Включены трансферы, проживание в гостевых домах и услуги гида.
+                    </p>
+                    <div class="hot-meta">
+                        <ul class="hot-meta-list">
+                            <li class="hot-meta-item">5 дней / 4 ночи</li>
+                            <li class="hot-meta-item">Небольшая группа</li>
+                            <li class="hot-meta-item">Тёплая экипировка обязательна</li>
+                        </ul>
+                    </div>
+                    <p class="hot-timer">Последние 2 места на ближайшую дату</p>
+                </div>
+
+                <aside class="hot-side">
+                    <div class="hot-price-block">
+                        <p class="hot-price-current">79 000 ₽</p>
+                        <p class="hot-price-old">89 000 ₽</p>
+                        <p class="hot-discount">Скидка по акции «Раннее бронирование»</p>
+                        <p class="hot-side-info">Даты тура: 20–24 февраля, прилёт в Иркутск</p>
+                    </div>
+                    <a href="tour-view-hot.html" class="tour-btn">Смотреть тур</a>
+                </aside>
+            </div>
+        </article>
+
+    </div>
+</main>
+
+<footer>
+    <div>
+        <p>Популярные направления</p>
+        <ul>
+            <li>Москва</li>
+            <li>Санкт-Петербург</li>
+            <li>Алтай</li>
+            <li>Кавказ</li>
+            <li>Байкал</li>
+        </ul>
+    </div>
+
+    <div class="contacts">
+        <p>О компании</p>
+        <p>Телефон: +7&nbsp;999&nbsp;999-99-99</p>
+        <p>E-mail: info@gorussia.ru</p>
+        <p>Ежедневно: 10:00–20:00 по Москве</p>
+        <div class="social-icons">
+            <div class="icon">VK</div>
+            <div class="icon">TG</div>
+            <div class="icon">▶</div>
+        </div>
+    </div>
+
+    <div class="footer-logo">
+        <div class="footer-logo-circle">
+            GoRussia
+        </div>
+        <div>Путешествуйте по России с любовью</div>
+    </div>
+</footer>
+
+</body>
+</html>

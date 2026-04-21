@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>GoRussia — Подбор тура</title>
+    <style>
+        /* Layout страницы */
+        .page-wrapper {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+            padding: 30px 60px 60px;
+        }
+
+        /* Левая колонка — фильтры */
+        .filters {
+            background-color: #667366;
+            color: #f7f2e8;
+            padding: 20px 18px 25px;
+        }
+
+        .filters-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .filters-form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-group {
+            border: 1px solid #f7f2e8;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+        }
+
+        .filter-label {
+            font-size: 13px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-select {
+            width: 100%;
+            font-size: 12px;
+            padding: 6px 8px;
+        }
+
+        .filters-reset,
+        .filters button {
+            margin-top: 18px;
+            width: 100%;
+            padding: 8px 0;
+            font-size: 12px;
+            text-transform: uppercase;
+            background-color: #e8dcc6;
+            border: none;
+            cursor: pointer;
+        }
+
+        .filters-reset:hover,
+        .filters button:hover {
+            opacity: 0.9;
+        }
+
+        /* Цена: только мин / макс */
+        .range-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .range-input {
+            width: 100%;
+            flex: 1;
+            padding: 6px 8px;
+            font-size: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .range-separator {
+            color: #f7f2e8;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .filter-option {
+            padding: 4px 8px;
+            border-radius: 12px;
+            border: 1px solid #f7f2e8;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-option:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .filter-option.active {
+            background-color: #e8dcc6;
+            color: #2c3e2f;
+            border-color: #e8dcc6;
+        }
+
+        /* Тумблер для "Можно с детьми" */
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toggle-switch input {
+            display: none;
+        }
+
+        .toggle-slider {
+            position: relative;
+            display: inline-block;
+            width: 38px;
+            height: 20px;
+            background-color: #ccc;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .toggle-slider:before {
+            content: "";
+            position: absolute;
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .toggle-switch input:checked + .toggle-slider {
+            background-color: #3498db;
+        }
+
+        .toggle-switch input:checked + .toggle-slider:before {
+            transform: translateX(16px);
+        }
+
+        .toggle-label {
+            font-size: 13px;
+        }
+
+        /* Правая часть — список туров */
+        .content-area h1 {
+            font-size: 30px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .sort-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .sort-options {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sort-options p {
+            margin: 0;
+        }
+
+        .sort-options ul {
+            list-style: none;
+            display: flex;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .sort-link {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            text-transform: uppercase;
+            padding: 0;
+        }
+
+        .sort-link--active {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .search-box input {
+            padding: 6px 8px;
+            border: 1px solid #999;
+            border-right: none;
+            width: 220px;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .search-box button {
+            border: 1px solid #999;
+            background-color: #e8dcc6;
+            width: 32px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* Карточка тура */
+        .tour-card {
+            background: #fff;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .tour-card-inner {
+            display: grid;
+            grid-template-columns: 200px 1fr 220px;
+            gap: 0;
+        }
+        .tour-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .tour-main {
+            padding: 15px;
+            background: #fff;
+        }
+        .tour-main h2 {
+            font-size: 18px;
+            margin: 0 0 8px 0;
+        }
+        .tour-main p {
+            font-size: 13px;
+            margin: 5px 0;
+        }
+        .tour-meta {
+            margin-top: 8px;
+        }
+        .tour-bottom {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .tour-side {
+            background-color: #b6bbb7;
+            padding: 16px 14px;
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+        }
+        .tour-price {
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .tour-side-line {
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+        .tour-btn {
+            display: inline-block;
+            margin-top: 12px;
+            background: #2c3e2f;
+            color: white;
+            padding: 6px 12px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 12px;
+            border-radius: 4px;
+        }
+        @@media (max-width: 1000px) {
+            .page-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .tour-card-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            background: #f5f5f5;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="index.html">GoRussia</a></div>
+    <nav class="top-nav">
+        <a href="index.html">Главная</a>
+        <a href="tours.html" class="active">Подбор тура</a>
+        <a href="hotels.html">Отель</a>
+        <a href="excursions.html">Экскурсии</a>
+        <a href="hot.html">Горящие туры</a>
+    </nav>
+</header>
+
+<main class="page-wrapper">
+
+    <!-- ЛЕВАЯ КОЛОНКА: ФИЛЬТРЫ -->
+    <aside class="filters">
+        <div class="filters-title">Фильтры</div>
+
+        <form class="filters-form" id="filtersForm">
+            <!-- Цена -->
+            <div class="filter-group">
+                <div class="filter-label">Цена, руб</div>
+                <div class="range-inputs">
+                    <input type="number" class="range-input" id="minPrice" placeholder="от" min="0">
+                    <p class="range-separator">—</p>
+                    <input type="number" class="range-input" id="maxPrice" placeholder="до" min="0">
+                </div>
+                <div class="filter-options" id="pricePresets">
+                    <div class="filter-option" data-min="0" data-max="50000">до 50 000</div>
+                    <div class="filter-option" data-min="50000" data-max="52000">50 000–52 000</div>
+                    <div class="filter-option" data-min="52000" data-max="100000">выше 52 000</div>
+                </div>
+            </div>
+
+            <!-- Длительность -->
+            <div class="filter-group">
+                <div class="filter-label">Продолжительность, дней</div>
+                <select class="filter-select" id="durationFilter">
+                    <option value="">Любая продолжительность</option>
+                    <option value="3">3 дня</option>
+                    <option value="4">4 дня</option>
+                    <option value="5-7">5–7 дней</option>
+                    <option value="8+">8+ дней</option>
+                </select>
+            </div>
+
+            <!-- Можно с детьми -->
+            <div class="filter-group">
+                <div class="toggle-switch">
+                    <input type="checkbox" id="kidsFilter">
+                    <label for="kidsFilter" class="toggle-slider"></label>
+                    <p class="toggle-label">Можно с детьми</p>
+                </div>
+            </div>
+
+            <!-- Проживание -->
+            <div class="filter-group">
+                <div class="filter-label">Проживание</div>
+                <div class="filter-options" id="accommodationFilter">
+                    <div class="filter-option" data-value="Отель">Отель</div>
+                    <div class="filter-option" data-value="Хостел">Хостел</div>
+                    <div class="filter-option" data-value="Кемпинг">Кемпинг</div>
+                    <div class="filter-option" data-value="Апартаменты">Апартаменты</div>
+                </div>
+            </div>
+
+            <!-- Комфорт -->
+            <div class="filter-group">
+                <div class="filter-label">Комфорт проживания</div>
+                <div class="filter-options" id="comfortFilter">
+                    <div class="filter-option" data-value="Эконом">Эконом</div>
+                    <div class="filter-option" data-value="Стандарт">Стандарт</div>
+                    <div class="filter-option" data-value="Комфорт">Комфорт</div>
+                    <div class="filter-option" data-value="Премиум">Премиум</div>
+                </div>
+            </div>
+
+            <!-- Уровень сложности -->
+            <div class="filter-group">
+                <div class="filter-label">Уровень сложности</div>
+                <div class="filter-options" id="difficultyFilter">
+                    <div class="filter-option" data-value="Легкий">Легкий</div>
+                    <div class="filter-option" data-value="Средний">Средний</div>
+                    <div class="filter-option" data-value="Сложный">Сложный</div>
+                    <div class="filter-option" data-value="Экстрим">Экстрим</div>
+                </div>
+            </div>
+
+            <!-- Размер группы -->
+            <div class="filter-group">
+                <div class="filter-label">Размер группы</div>
+                <div class="filter-options" id="groupSizeFilter">
+                    <div class="filter-option" data-value="1–5">1–5 чел</div>
+                    <div class="filter-option" data-value="6–10">6–10 чел</div>
+                    <div class="filter-option" data-value="11–15">11–15 чел</div>
+                    <div class="filter-option" data-value="16+">16+ чел</div>
+                </div>
+            </div>
+
+            <!-- Кнопки -->
+            <button type="submit">Применить фильтры</button>
+            <button type="reset" class="filters-reset">Сбросить</button>
+        </form>
+    </aside>
+
+    <!-- ПРАВАЯ ЧАСТЬ: ТУРЫ -->
+    <div class="content-area">
+        <h1>Туры по России</h1>
+
+        <div class="sort-bar">
+            <div class="sort-options">
+                <p>Сортировать по:</p>
+                <ul>
+                    <li><button type="button" class="sort-link sort-link--active" data-sort="popularity">популярности</button></li>
+                    <li><button type="button" class="sort-link" data-sort="duration">длине</button></li>
+                    <li><button type="button" class="sort-link" data-sort="date">дате</button></li>
+                </ul>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Поиск по названию">
+                <button type="button" id="searchButton">🔍</button>
+            </div>
+        </div>
+
+        <div class="tours-list" id="toursList">
+            <!-- Тур 1: Новый год в Кёнигсберге -->
+            <article class="tour-card" data-title="Новый год в сердце Кёнигсберга" data-price="51900" data-duration="4" data-kids="true" data-popularity="1" data-date="2024-12-31" data-accommodation="Отель" data-comfort="Стандарт" data-difficulty="Легкий" data-group="1–5">
+                <div class="tour-card-inner">
+                    <div class="tour-image"><img src="img/8.jpg" alt="Новый год в сердце Кёнигсберга"></div>
+                    <div class="tour-main">
+                        <h2>Новый год в сердце Кёнигсберга</h2>
+                        <p>В зимние праздники Калининград выглядит как город из рождественской открытки.</p>
+                        <div class="tour-meta"><p>Экскурсионный тур</p></div>
+                        <div class="tour-bottom"><div><p>Сложность: ●●●○○ (Легкий)</p></div></div>
+                    </div>
+                    <div class="tour-side">
+                        <p class="tour-price">51 900 руб</p>
+                        <p class="tour-side-line">4 дня / 3 ночи</p>
+                        <p class="tour-side-line">Проживание: Отель</p>
+                        <p class="tour-side-line">Комфорт: Стандарт</p>
+                        <p class="tour-side-line">Группа: 1–5 чел</p>
+                        <a href="tour-kaliningrad.html" class="tour-btn">Смотреть тур</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Тур 2: Зимний Сочи: море и горы -->
+            <article class="tour-card" data-title="Зимний Сочи: море и горы" data-price="47500" data-duration="3" data-kids="false" data-popularity="2" data-date="2024-12-30" data-accommodation="Апартаменты" data-comfort="Комфорт" data-difficulty="Легкий" data-group="6–10">
+                <div class="tour-card-inner">
+                    <div class="tour-image"><img src="img/7.jpg" alt="Зимний Сочи: море и горы"></div>
+                    <div class="tour-main">
+                        <h2>Зимний Сочи: море и горы</h2>
+                        <p>Короткий тур: прогулки по старому городу, посещение собора и ярмарки.</p>
+                        <div class="tour-meta"><p>Экскурсионный тур</p></div>
+                        <div class="tour-bottom"><div><p>Сложность: ●●○○○ (Легкий)</p></div></div>
+                    </div>
+                    <div class="tour-side">
+                        <p class="tour-price">47 500 руб</p>
+                        <p class="tour-side-line">3 дня / 2 ночи</p>
+                        <p class="tour-side-line">Проживание: Апартаменты</p>
+                        <p class="tour-side-line">Комфорт: Комфорт</p>
+                        <p class="tour-side-line">Группа: 6–10 чел</p>
+                        <a href="tour-sochi.html" class="tour-btn">Смотреть тур</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Тур 3: Ледяной Байкал -->
+            <article class="tour-card" data-title="Ледяной Байкал: кристальный лёд и сопки" data-price="55000" data-duration="5" data-kids="true" data-popularity="3" data-date="2025-01-02" data-accommodation="Кемпинг" data-comfort="Эконом" data-difficulty="Средний" data-group="11–15">
+                <div class="tour-card-inner">
+                    <div class="tour-image"><img src="img/9.jpg" alt="Ледяной Байкал"></div>
+                    <div class="tour-main">
+                        <h2>Ледяной Байкал: кристальный лёд и сопки</h2>
+                        <p>Расширенная программа с выездом к Балтийскому морю: Зеленоградск и Куршская коса.</p>
+                        <div class="tour-meta"><p>Экскурсионный тур</p></div>
+                        <div class="tour-bottom"><div><p>Сложность: ●●●●○ (Средний)</p></div></div>
+                    </div>
+                    <div class="tour-side">
+                        <p class="tour-price">55 000 руб</p>
+                        <p class="tour-side-line">5 дней / 4 ночи</p>
+                        <p class="tour-side-line">Проживание: Кемпинг</p>
+                        <p class="tour-side-line">Комфорт: Эконом</p>
+                        <p class="tour-side-line">Группа: 11–15 чел</p>
+                        <a href="tour-baikal.html" class="tour-btn">Смотреть тур</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Тур 4: Алтай: Золотые горы (добавлен для полноты фильтров) -->
+            <article class="tour-card" data-title="Алтай: Золотые горы и шаманские легенды" data-price="78000" data-duration="8" data-kids="false" data-popularity="4" data-date="2025-01-15" data-accommodation="Хостел" data-comfort="Эконом" data-difficulty="Сложный" data-group="16+">
+                <div class="tour-card-inner">
+                    <div class="tour-image"><img src="img/алтай.webp" alt="Алтай"></div>
+                    <div class="tour-main">
+                        <h2>Алтай: Золотые горы и шаманские легенды</h2>
+                        <p>Незабываемое путешествие к горным озерам и перевалам Алтая.</p>
+                        <div class="tour-meta"><p>Активный тур</p></div>
+                        <div class="tour-bottom"><div><p>Сложность: ●●●●● (Сложный)</p></div></div>
+                    </div>
+                    <div class="tour-side">
+                        <p class="tour-price">78 000 руб</p>
+                        <p class="tour-side-line">8 дней / 7 ночей</p>
+                        <p class="tour-side-line">Проживание: Хостел</p>
+                        <p class="tour-side-line">Комфорт: Эконом</p>
+                        <p class="tour-side-line">Группа: 16+ чел</p>
+                        <a href="tour-altai.html" class="tour-btn">Смотреть тур</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Тур 5: Карелия: Скандинавская сказка -->
+            <article class="tour-card" data-title="Карелия: Скандинавская сказка" data-price="62000" data-duration="6" data-kids="true" data-popularity="5" data-date="2025-01-10" data-accommodation="Отель" data-comfort="Премиум" data-difficulty="Средний" data-group="6–10">
+                <div class="tour-card-inner">
+                    <div class="tour-image"><img src="img/карелия.webp" alt="Карелия"></div>
+                    <div class="tour-main">
+                        <h2>Карелия: Скандинавская сказка</h2>
+                        <p>Водопады, мраморные каньоны и настоящая северная природа.</p>
+                        <div class="tour-meta"><p>Комбинированный тур</p></div>
+                        <div class="tour-bottom"><div><p>Сложность: ●●●○○ (Средний)</p></div></div>
+                    </div>
+                    <div class="tour-side">
+                        <p class="tour-price">62 000 руб</p>
+                        <p class="tour-side-line">6 дней / 5 ночей</p>
+                        <p class="tour-side-line">Проживание: Отель</p>
+                        <p class="tour-side-line">Комфорт: Премиум</p>
+                        <p class="tour-side-line">Группа: 6–10 чел</p>
+                        <a href="tour-karelia.html" class="tour-btn">Смотреть тур</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div>
+        <p>Популярные направления</p>
+        <ul><li>Москва</li><li>Санкт-Петербург</li><li>Алтай</li><li>Кавказ</li><li>Байкал</li></ul>
+    </div>
+    <div class="contacts">
+        <p>О компании</p>
+        <p>Телефон: +7 999 999-99-99</p>
+        <p>E-mail: info@gorussia.ru</p>
+        <p>Ежедневно: 10:00–20:00 по Москве</p>
+        <div class="social-icons"><div class="icon">VK</div><div class="icon">TG</div><div class="icon">▶</div></div>
+    </div>
+    <div class="footer-logo"><div class="footer-logo-circle">GoRussia</div><div>Путешествуйте по России с любовью</div></div>
+</footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const toursList = document.getElementById("toursList");
+        const filtersForm = document.getElementById("filtersForm");
+        const resetBtn = document.querySelector(".filters-reset");
+        const sortButtons = document.querySelectorAll(".sort-link");
+        const searchButton = document.getElementById("searchButton");
+        const searchInput = document.getElementById("searchInput");
+        
+        // Все фильтруемые элементы
+        const minPriceInput = document.getElementById("minPrice");
+        const maxPriceInput = document.getElementById("maxPrice");
+        const durationSelect = document.getElementById("durationFilter");
+        const kidsCheckbox = document.getElementById("kidsFilter");
+
+        // Получение активных значений для фильтров-кнопок (мультиселект по одному значению)
+        function getActiveFilterValue(containerId) {
+            const active = document.querySelector(`#${containerId} .filter-option.active`);
+            return active ? active.getAttribute("data-value") : null;
+        }
+
+        // Сброс активных классов в группе кнопок
+        function resetActiveGroup(containerId) {
+            document.querySelectorAll(`#${containerId} .filter-option`).forEach(opt => opt.classList.remove("active"));
+        }
+
+        // Установка обработчиков для групп кнопок (одиночный выбор)
+        function setupButtonGroup(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.querySelectorAll(".filter-option").forEach(btn => {
+                btn.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    // Если уже активен — снимаем выделение, иначе снимаем все и ставим текущий
+                    if (this.classList.contains("active")) {
+                        this.classList.remove("active");
+                    } else {
+                        container.querySelectorAll(".filter-option").forEach(b => b.classList.remove("active"));
+                        this.classList.add("active");
+                    }
+                    applyFiltersAndSort(); // применяем фильтры сразу
+                });
+            });
+        }
+
+        // Применить все фильтры и сортировку
+        function applyFiltersAndSort() {
+            const filters = collectFilters();
+            const sortBy = getCurrentSort();
+            filterAndRenderTours(filters, sortBy);
+        }
+
+        // Сбор всех параметров фильтрации
+        function collectFilters() {
+            const minPrice = minPriceInput.value ? parseInt(minPriceInput.value) : null;
+            const maxPrice = maxPriceInput.value ? parseInt(maxPriceInput.value) : null;
+            const duration = durationSelect.value;
+            const kids = kidsCheckbox.checked;
+            const accommodation = getActiveFilterValue("accommodationFilter");
+            const comfort = getActiveFilterValue("comfortFilter");
+            const difficulty = getActiveFilterValue("difficultyFilter");
+            const groupSize = getActiveFilterValue("groupSizeFilter");
+            const searchText = searchInput.value.trim().toLowerCase();
+
+            return { minPrice, maxPrice, duration, kids, accommodation, comfort, difficulty, groupSize, searchText };
+        }
+
+        // Получить текущую сортировку
+        function getCurrentSort() {
+            let activeSort = "popularity";
+            sortButtons.forEach(btn => {
+                if (btn.classList.contains("sort-link--active")) {
+                    activeSort = btn.dataset.sort;
+                }
+            });
+            return activeSort;
+        }
+
+        // Фильтрация и отрисовка
+        function filterAndRenderTours(filters, sortBy) {
+            const cards = Array.from(document.querySelectorAll(".tour-card"));
+            let visibleCards = cards.filter(card => {
+                // Цена
+                const price = parseInt(card.dataset.price, 10);
+                if (filters.minPrice !== null && price < filters.minPrice) return false;
+                if (filters.maxPrice !== null && price > filters.maxPrice) return false;
+
+                // Длительность
+                const durationVal = parseInt(card.dataset.duration, 10);
+                if (filters.duration) {
+                    if (filters.duration === "3" && durationVal !== 3) return false;
+                    if (filters.duration === "4" && durationVal !== 4) return false;
+                    if (filters.duration === "5-7" && (durationVal < 5 || durationVal > 7)) return false;
+                    if (filters.duration === "8+" && durationVal < 8) return false;
+                }
+
+                // Можно с детьми
+                if (filters.kids && card.dataset.kids !== "true") return false;
+
+                // Проживание
+                if (filters.accommodation && card.dataset.accommodation !== filters.accommodation) return false;
+
+                // Комфорт
+                if (filters.comfort && card.dataset.comfort !== filters.comfort) return false;
+
+                // Сложность
+                if (filters.difficulty && card.dataset.difficulty !== filters.difficulty) return false;
+
+                // Размер группы
+                if (filters.groupSize && card.dataset.group !== filters.groupSize) return false;
+
+                // Поиск по названию
+                if (filters.searchText) {
+                    const title = (card.dataset.title || "").toLowerCase();
+                    if (!title.includes(filters.searchText)) return false;
+                }
+
+                return true;
+            });
+
+            // Сортировка
+            visibleCards.sort((a, b) => {
+                if (sortBy === "popularity") {
+                    return (parseInt(a.dataset.popularity) - parseInt(b.dataset.popularity));
+                } else if (sortBy === "duration") {
+                    return (parseInt(a.dataset.duration) - parseInt(b.dataset.duration));
+                } else if (sortBy === "date") {
+                    return new Date(a.dataset.date) - new Date(b.dataset.date);
+                }
+                return 0;
+            });
+
+            const allCards = cards;
+            allCards.forEach(card => card.style.display = "none");
+            visibleCards.forEach(card => {
+                card.style.display = "";
+                toursList.appendChild(card); 
+            });
+
+            let noMsg = document.getElementById("noResultsMsg");
+            if (!noMsg) {
+                noMsg = document.createElement("div");
+                noMsg.id = "noResultsMsg";
+                noMsg.className = "no-results";
+                toursList.parentNode.insertBefore(noMsg, toursList.nextSibling);
+            }
+            if (visibleCards.length === 0) {
+                noMsg.textContent = "🚫 По вашему запросу туров не найдено. Попробуйте изменить фильтры.";
+                noMsg.style.display = "block";
+            } else {
+                noMsg.style.display = "none";
+            }
+        }
+
+        // Сброс всех фильтров
+        function resetAllFilters() {
+            minPriceInput.value = "";
+            maxPriceInput.value = "";
+            durationSelect.value = "";
+            kidsCheckbox.checked = false;
+            searchInput.value = "";
+            resetActiveGroup("accommodationFilter");
+            resetActiveGroup("comfortFilter");
+            resetActiveGroup("difficultyFilter");
+            resetActiveGroup("groupSizeFilter");
+            // Сброс пресетов цены
+            document.querySelectorAll("#pricePresets .filter-option").forEach(opt => opt.classList.remove("active"));
+            applyFiltersAndSort();
+        }
+
+        function setupPricePresets() {
+            const presets = document.querySelectorAll("#pricePresets .filter-option");
+            presets.forEach(preset => {
+                preset.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    const minVal = this.getAttribute("data-min");
+                    const maxVal = this.getAttribute("data-max");
+                    minPriceInput.value = minVal;
+                    maxPriceInput.value = maxVal;
+                    // Убираем активный класс у других пресетов
+                    presets.forEach(p => p.classList.remove("active"));
+                    this.classList.add("active");
+                    applyFiltersAndSort();
+                });
+            });
+        }
+
+        sortButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                sortButtons.forEach(b => b.classList.remove("sort-link--active"));
+                btn.classList.add("sort-link--active");
+                applyFiltersAndSort();
+            });
+        });
+
+        if (filtersForm) {
+            filtersForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                applyFiltersAndSort();
+            });
+        }
+        if (resetBtn) {
+            resetBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                resetAllFilters();
+            });
+        }
+        if (searchButton) {
+            searchButton.addEventListener("click", () => applyFiltersAndSort());
+        }
+        if (searchInput) {
+            searchInput.addEventListener("input", () => applyFiltersAndSort());
+        }
+        minPriceInput.addEventListener("input", () => applyFiltersAndSort());
+        maxPriceInput.addEventListener("input", () => applyFiltersAndSort());
+        durationSelect.addEventListener("change", () => applyFiltersAndSort());
+        kidsCheckbox.addEventListener("change", () => applyFiltersAndSort());
+        setupButtonGroup("accommodationFilter");
+        setupButtonGroup("comfortFilter");
+        setupButtonGroup("difficultyFilter");
+        setupButtonGroup("groupSizeFilter");
+        setupPricePresets();
+        applyFiltersAndSort();
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+@model IEnumerable<MyTourSite.Models.Excursion>
+@{
+    ViewData["Title"] = "Экскурсии";
+    var search = ViewBag.Search as string;
+    var sortBy = ViewBag.SortBy as string;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoRussia — Экскурсии</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f9f9f9;
+        }
+        header, footer {
+            background: #2c3e2f;
+            color: #f7f2e8;
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo a { color: #f7f2e8; text-decoration: none; font-size: 24px; font-weight: bold; }
+        .top-nav a {
+            color: #f7f2e8;
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        .top-nav a.active { text-decoration: underline; }
+        main { max-width: 1400px; margin: 0 auto; padding: 30px 60px; }
+        .exc-search {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .exc-card {
+            background: #e4d0aa;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+        .exc-main {
+            display: grid;
+            grid-template-columns: 200px 1fr 200px;
+            gap: 20px;
+        }
+        .exc-image img { width: 100%; height: 150px; object-fit: cover; }
+        .exc-price-block {
+            background: #5f6e60;
+            color: #f7f2e8;
+            padding: 15px;
+            text-align: center;
+        }
+        .exc-book-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 10px;
+            border: 1px solid #f7f2e8;
+            color: #f7f2e8;
+            text-decoration: none;
+        }
+        footer {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        footer ul { list-style: none; padding: 0; }
+        .footer-logo-circle {
+            background: #f7f2e8;
+            color: #2c3e2f;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        @@media (max-width: 960px) {
+            .exc-main { grid-template-columns: 1fr; }
+            header, footer { flex-direction: column; align-items: flex-start; }
+            footer { grid-template-columns: 1fr; text-align: center; }
+            main { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="/">GoRussia</a></div>
+    <nav class="top-nav">
+        <a href="/">Главная</a>
+        <a href="/Tours">Подбор тура</a>
+        <a href="/Hotels">Отель</a>
+        <a href="/Excursions" class="active">Экскурсии</a>
+        <a href="/Hot">Горящие туры</a>
+    </nav>
+</header>
+
+<main>
+    <h1>Экскурсии</h1>
+
+    <form method="get" class="exc-search">
+        <input type="text" name="search" value="@search" placeholder="Поиск экскурсии" />
+        <select name="sortBy">
+            <option value="popularity" selected="@(sortBy=="popularity")">По популярности</option>
+            <option value="price_asc" selected="@(sortBy=="price_asc")">Сначала дешёвые</option>
+            <option value="price_desc" selected="@(sortBy=="price_desc")">Сначала дорогие</option>
+            <option value="duration" selected="@(sortBy=="duration")">По длительности</option>
+        </select>
+        <button type="submit">Применить</button>
+    </form>
+
+    <div class="excursions-list">
+        @foreach (var exc in Model)
+        {
+            <article class="exc-card">
+                <div class="exc-main">
+                    <div class="exc-image"><img src="@exc.ImageUrl" alt="@exc.Title"></div>
+                    <div class="exc-body">
+                        <h2>@exc.Title</h2>
+                        <p>@exc.Description</p>
+                        <div>⏱ @exc.DurationHours ч · @exc.Type · Группа до @exc.MaxGroupSize чел</div>
+                        <div>⭐ @exc.Rating / 5 · @exc.Tags</div>
+                    </div>
+                    <aside class="exc-price-block">
+                        <div style="font-size:20px; font-weight:bold;">@exc.Price.ToString("N0") ₽</div>
+                        <div>за человека</div>
+                        <a href="/Booking/Excursion?id=@exc.Id" class="exc-book-btn">Забронировать</a>
+                    </aside>
+                </div>
+            </article>
+        }
+    </div>
+</main>
+
+<footer>
+    <div>
+        <p>Популярные направления</p>
+        <ul><li>Москва</li><li>Санкт-Петербург</li><li>Алтай</li><li>Кавказ</li><li>Байкал</li></ul>
+    </div>
+    <div class="contacts">
+        <p>О компании</p>
+        <p>Телефон: +7 999 999-99-99</p>
+        <p>E-mail: info@gorussia.ru</p>
+        <p>Ежедневно: 10:00–20:00 по Москве</p>
+    </div>
+    <div class="footer-logo">
+        <div class="footer-logo-circle">GoRussia</div>
+        <div>Путешествуйте по России с любовью</div>
+    </div>
+</footer>
+
+</body>
+</html>

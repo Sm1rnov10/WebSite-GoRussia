@@ -1,0 +1,130 @@
+@model MyTourSite.Models.Excursion
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoRussia — @Model.Title</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f9f9f9;
+        }
+        header, footer {
+            background: #2c3e2f;
+            color: #f7f2e8;
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo a { color: #f7f2e8; text-decoration: none; font-size: 24px; font-weight: bold; }
+        .top-nav a {
+            color: #f7f2e8;
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        main { max-width: 1400px; margin: 0 auto; padding: 30px 60px; }
+        .exc-detail {
+            background: #e4d0aa;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .exc-detail img { width: 100%; }
+        .button {
+            display: inline-block;
+            margin-top: 20px;
+            background: #2c3e2f;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+        }
+        footer {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        footer ul { list-style: none; padding: 0; }
+        .footer-logo-circle {
+            background: #f7f2e8;
+            color: #2c3e2f;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        @@media (max-width: 960px) {
+            .exc-detail { grid-template-columns: 1fr; }
+            header, footer { flex-direction: column; align-items: flex-start; }
+            footer { grid-template-columns: 1fr; text-align: center; }
+            main { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="/">GoRussia</a></div>
+    <nav class="top-nav">
+        <a href="/">Главная</a>
+        <a href="/Tours">Подбор тура</a>
+        <a href="/Hotels">Отель</a>
+        <a href="/Excursions" class="active">Экскурсии</a>
+        <a href="/Hot">Горящие туры</a>
+    </nav>
+</header>
+
+<main>
+    <p><a href="/Excursions">← Вернуться к списку экскурсий</a></p>
+    <h1>@Model.Title</h1>
+    <div class="exc-detail">
+        <img src="@Model.ImageUrl" />
+        <div>
+            <p><strong>Описание:</strong> @Model.Description</p>
+            <p><strong>Длительность:</strong> @Model.DurationHours часов</p>
+            <p><strong>Тип:</strong> @Model.Type</p>
+            <p><strong>Языки:</strong> @Model.Languages</p>
+            <p><strong>Группа:</strong> до @Model.MaxGroupSize чел</p>
+            <p><strong>Цена:</strong> @Model.Price.ToString("N0") ₽</p>
+            <p><strong>Рейтинг:</strong> ⭐ @Model.Rating</p>
+            <a href="/Booking/Excursion?id=@Model.Id" class="button">Забронировать</a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div>
+        <p>Популярные направления</p>
+        <ul><li>Москва</li><li>Санкт-Петербург</li><li>Алтай</li><li>Кавказ</li><li>Байкал</li></ul>
+    </div>
+    <div class="contacts">
+        <p>О компании</p>
+        <p>Телефон: +7 999 999-99-99</p>
+        <p>E-mail: info@gorussia.ru</p>
+        <p>Ежедневно: 10:00–20:00 по Москве</p>
+    </div>
+    <div class="footer-logo">
+        <div class="footer-logo-circle">GoRussia</div>
+        <div>Путешествуйте по России с любовью</div>
+    </div>
+</footer>
+
+</body>
+</html>

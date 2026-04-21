@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>GoRussia — Бронирование экскурсии</title>
+    <style>
+
+        /* КОНТЕНТ */
+
+        main {
+            padding: 26px 40px 70px;
+        }
+
+        .back-link {
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .back-link a {
+            text-decoration: underline;
+        }
+
+        .page-title {
+            font-size: 26px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* ВЕРХНИЙ БЛОК: ИЗОБРАЖЕНИЕ + КРАТКАЯ ИНФО */
+
+        .exc-hero {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 20px;
+            margin-bottom: 26px;
+        }
+
+        .exc-hero-image {
+            background: #c0c5c7;
+            height: 260px;
+            overflow: hidden;
+        }
+
+        .exc-hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .exc-hero-side {
+            background: #5f6e60;
+            color: #f7f2e8;
+            padding: 16px 18px;
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .exc-name {
+            font-size: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .exc-info-line {
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .exc-price {
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .exc-hero-button {
+            margin-top: 14px;
+            padding: 8px 0;
+            border: 1px solid #f7f2e8;
+            background: transparent;
+            color: #f7f2e8;
+            text-transform: uppercase;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .exc-hero-button:hover {
+            background: #f7f2e8;
+            color: #333028;
+        }
+
+        /* ДВЕ КОЛОНКИ: ФОРМА + ОПИСАНИЕ */
+
+        .exc-columns {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 24px;
+        }
+
+        .exc-form-block,
+        .exc-details-block {
+            background: #e4d0aa;
+            padding: 16px 18px 18px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .exc-form-block h2,
+        .exc-details-block h2 {
+            font-size: 15px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .exc-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 14px;
+        }
+
+        .exc-form-row-full {
+            grid-column: 1 / 3;
+        }
+
+        .exc-label {
+            font-size: 12px;
+            margin-bottom: 2px;
+        }
+
+        .exc-input,
+        .exc-select,
+        .exc-textarea {
+            width: 100%;
+            border: none;
+            background: #f6ebdd;
+            padding: 7px 8px;
+            font-size: 12px;
+        }
+
+        .exc-textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .exc-input::placeholder,
+        .exc-textarea::placeholder {
+            text-transform: uppercase;
+        }
+
+        .exc-submit {
+            margin-top: 10px;
+            padding: 9px 0;
+            border: 1px solid #333028;
+            background: #5f6e60;
+            color: #f7f2e8;
+            text-transform: uppercase;
+            font-size: 12px;
+            cursor: pointer;
+            width: 200px;
+        }
+
+        .exc-submit:hover {
+            background: #4b5950;
+        }
+
+        .exc-details-block ul {
+            margin-left: 18px;
+            margin-bottom: 6px;
+        }
+
+        .exc-details-block li {
+            margin-bottom: 3px;
+        }
+
+        .exc-note {
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        @@media (max-width: 960px) {
+            .exc-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .exc-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @@media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                row-gap: 8px;
+            }
+
+            .top-nav a {
+                margin-right: 12px;
+                font-size: 12px;
+            }
+
+            main {
+                padding: 20px 14px 40px;
+            }
+
+            .exc-submit {
+                width: 100%;
+            }
+            /* Подсказки и сообщения об ошибке под полями формы */
+            .exc-hint {
+                font-size: 11px;
+                color: #777;
+                margin-top: 2px;
+                min-height: 14px;      /* резервируем место под текст */
+            }
+
+            .exc-error {
+            font-size: 11px;
+            color: #b00020;
+            margin-top: 2px;
+            min-height: 14px;      /* чтобы при появлении ошибки блоки не прыгали */
+            }
+
+            /* Подсветка неправильного поля */
+            .exc-input--invalid {
+            border-color: #b00020;
+            background-color: #fff5f5;
+            }
+            .exc-total {
+                margin-top: 12px;
+                font-size: 50px;
+                font-weight: 700;
+                color: #2c3e50;
+            }
+            .exc-total--warning {
+                color: #b00020;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="index.html">GoRussia</a></div>
+    <nav class="top-nav">
+        <a href="index.html">Главная</a>
+        <a href="tours.html">Подбор тура</a>
+        <a href="hotels.html">Отель</a>
+        <a href="excursions.html" class="active">Экскурсии</a>
+        <a href="hot.html">Горящие туры</a>
+    </nav>
+</header>
+
+<main>
+    <p class="back-link">← <a href="excursions.html">Вернуться к списку экскурсий</a></p>
+
+    <h1 class="page-title">Бронирование экскурсии</h1>
+    <p class="page-subtitle">
+        Вы бронируете программу «Обзорная экскурсия по Сочи». Заполните данные, выберите дату и время —
+        менеджер свяжется с вами для подтверждения.
+    </p>
+
+    <!-- Верхний блок -->
+    <div class="exc-hero">
+        <div class="exc-hero-image">
+            <img src="img/7.jpg" alt="Обзорная экскурсия по Сочи">
+        </div>
+
+        <aside class="exc-hero-side">
+            <div>
+                <p class="exc-name">Обзорная экскурсия по Сочи</p>
+                <p class="exc-info-line">Длительность: около 4 часов</p>
+                <p class="exc-info-line">Формат: автобусно-пешеходная</p>
+                <p class="exc-info-line">Языки: RU, EN</p>
+                <p class="exc-info-line">Группа: до 25 человек</p>
+                <p class="exc-price">от 2 500 ₽ за человека</p>
+            </div>
+
+            <button type="button" class="exc-hero-button">
+                Забронировать сейчас
+            </button>
+        </aside>
+    </div>
+
+    <!-- Форма + детали -->
+    <div class="exc-columns">
+        <article class="exc-form-block">
+            <h2>Данные для бронирования</h2>
+
+            <form class="exc-form" action="#" method="post">
+                <div>
+                    <p class="exc-label">Дата экскурсии</p>
+                    <input class="exc-input" type="date" name="date">
+                </div>
+
+                <div>
+                    <p class="exc-label">Время отправления</p>
+                    <select class="exc-select" name="time">
+                        <option value="09:00">09:00 (утренний выезд)</option>
+                        <option value="13:00">13:00 (дневной выезд)</option>
+                        <option value="18:00">18:00 (вечерняя экскурсия)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <p class="exc-label">Количество взрослых</p>
+                    <input class="exc-input" type="number" name="adults" min="1" value="2">
+                </div>
+
+                <div>
+                    <p class="exc-label">Количество детей</p>
+                    <input class="exc-input" type="number" name="children" min="0" value="0">
+                </div>
+
+                <div>
+                    <p class="exc-label">Язык экскурсии</p>
+                    <select class="exc-select" name="language">
+                        <option value="ru">Русский</option>
+                        <option value="en">Английский</option>
+                    </select>
+                </div>
+
+                <div>
+                    <p class="exc-label">Выберите место сбора</p>
+                    <select class="exc-select" name="meeting">
+                        <option value="port">Морской вокзал</option>
+                        <option value="center">Центр города (по договорённости)</option>
+                        <option value="hotel">У нашего отеля</option>
+                    </select>
+                </div>
+
+                <div class="exc-form-row-full">
+                    <p class="exc-label">Ваши контакты</p>
+                    <input class="exc-input" type="text" name="name">
+                </div>
+
+                <div class="exc-form-row-full">
+                    <input class="exc-input" type="tel" name="phone">
+                </div>
+
+                <div class="exc-form-row-full">
+                    <input class="exc-input" type="email" name="email">
+                </div>
+
+                <div class="exc-form-row-full">
+                    <p class="exc-label">Дополнительные пожелания</p>
+                    <textarea class="exc-textarea" name="comment"></textarea>
+                </div>
+
+                <div class="exc-form-row-full">
+                    <button type="submit" class="exc-submit">Отправить заявку</button>
+                </div>
+                <p id="excursionTotal" class="exc-total">
+                    Итоговая стоимость будет рассчитана автоматически.
+                </p>
+
+            </form>
+        </article>
+
+        <aside class="exc-details-block">
+            <h2>Что вас ждёт на экскурсии</h2>
+            <ul>
+                <li>Прогулка по набережной и Морскому вокзалу</li>
+                <li>Смотровые площадки с видом на город и море</li>
+                <li>Парк «Ривьера» и исторические районы Сочи</li>
+                <li>Остановки для фото и свободного времени</li>
+            </ul>
+
+            <h2>В стоимость входит</h2>
+            <ul>
+                <li>Транспортное обслуживание по маршруту</li>
+                <li>Услуги гида</li>
+                <li>Страховка во время экскурсии</li>
+            </ul>
+
+            <h2>Дополнительно оплачивается</h2>
+            <ul>
+                <li>Личные расходы, кафе и сувениры</li>
+                <li>Дополнительные опции (индивидуальный трансфер, гид на другом языке)</li>
+            </ul>
+
+            <p class="exc-note">
+                После отправки заявки наш менеджер свяжется с вами в течение рабочего дня,
+                подтвердит наличие мест и финальную стоимость экскурсии.
+            </p>
+        </aside>
+    </div>
+</main>
+
+<footer>
+    <div>
+        <p>Популярные направления</p>
+        <ul>
+            <li>Москва</li>
+            <li>Санкт-Петербург</li>
+            <li>Алтай</li>
+            <li>Кавказ</li>
+            <li>Байкал</li>
+        </ul>
+    </div>
+
+    <div class="contacts">
+        <p>О компании</p>
+        <p>Телефон: +7&nbsp;999&nbsp;999-99-99</p>
+        <p>E-mail: info@gorussia.ru</p>
+        <p>Ежедневно: 10:00–20:00 по Москве</p>
+        <div class="social-icons">
+            <div class="icon">VK</div>
+            <div class="icon">TG</div>
+            <div class="icon">▶</div>
+        </div>
+    </div>
+
+    <div class="footer-logo">
+        <div class="footer-logo-circle">
+            GoRussia
+        </div>
+        <div>Путешествуйте по России с любовью</div>
+    </div>
+</footer>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.querySelector('.exc-form');
+    if (!form) return;
+
+    const fields = {
+        date:     form.elements['date'],
+        adults:   form.elements['adults'],
+        children: form.elements['children'],
+        name:     form.elements['name'],
+        phone:    form.elements['phone'],
+        email:    form.elements['email'],
+        comment:  form.elements['comment']
+    };
+
+    // Создаём под полем подсказку и заранее — блок ошибки (невидимый)
+    function addHint(input, text) {
+        const hint = document.createElement('div');
+        hint.className = 'exc-hint';
+        hint.textContent = text;
+
+        const error = document.createElement('div');
+        error.className = 'exc-error';
+        // резервируем место под ошибку и прячем её
+        error.textContent = '\u00A0';        // &nbsp;
+        error.style.visibility = 'hidden';
+
+        input.insertAdjacentElement('afterend', hint);
+        hint.insertAdjacentElement('afterend', error);
+
+        return error;
+    }
+
+    const errors = {
+        date:     addHint(fields.date,     'Выберите дату экскурсии (не раньше сегодняшнего дня).'),
+        adults:   addHint(fields.adults,   'Целое число от 1 до 50.'),
+        children: addHint(fields.children, 'Ноль, если едете без детей.'),
+        name:     addHint(fields.name,     'Имя и фамилия, только буквы.'),
+        phone:    addHint(fields.phone,    'Формат: +7XXXXXXXXXX или 8XXXXXXXXXX.'),
+        email:    addHint(fields.email,    'Например: ivan@example.ru'),
+        comment:  addHint(fields.comment,  'Не более 300 символов (поле необязательное).')
+    };
+
+    // Показ / скрытие ошибки для конкретного поля
+    function setError(name, message) {
+        if (message) {
+            errors[name].textContent = message;
+            errors[name].style.visibility = 'visible';
+            errors[name].style.color = '#b00020';
+            fields[name].classList.add('exc-input--invalid');
+        } else {
+            // оставляем место под текст, но прячем его
+            errors[name].textContent = '\u00A0';
+            errors[name].style.visibility = 'hidden';
+            fields[name].classList.remove('exc-input--invalid');
+        }
+    }
+
+    form.addEventListener('submit', function (e) {
+        let isValid = true;
+
+        // Сбрасываем прошлые ошибки
+        Object.keys(errors).forEach(function (key) {
+            setError(key, '');
+        });
+
+        // 1. Дата экскурсии — обязательна, не раньше сегодняшнего дня
+        const dateValue = fields.date.value;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        if (!dateValue) {
+            setError('date', 'Укажите дату экскурсии.');
+            isValid = false;
+        } else {
+            const selectedDate = new Date(dateValue);
+            if (selectedDate < today) {
+                setError('date', 'Дата не может быть в прошлом.');
+                isValid = false;
+            }
+        }
+
+        // 2. Количество взрослых — целое число от 1 до 50
+        const adults = parseInt(fields.adults.value, 10);
+        if (isNaN(adults) || adults < 1 || adults > 50) {
+            setError('adults', 'Количество взрослых: от 1 до 50.');
+            isValid = false;
+        }
+
+        // 3. Количество детей — целое число от 0 до 50
+        const children = parseInt(fields.children.value || '0', 10);
+        if (isNaN(children) || children < 0 || children > 50) {
+            setError('children', 'Количество детей: от 0 до 50.');
+            isValid = false;
+        }
+
+        // Дополнительная проверка: хотя бы один участник
+        if (!isNaN(adults) && !isNaN(children) && adults + children === 0) {
+            setError('children', 'Нужно указать хотя бы одного участника.');
+            isValid = false;
+        }
+
+        // 4. Имя и фамилия — только буквы, минимум два слова
+        const name = fields.name.value.trim();
+        if (!name) {
+            setError('name', 'Введите имя и фамилию.');
+            isValid = false;
+        } else {
+            const nameRegex = /^[A-Za-zА-Яа-яЁё\s\-]+$/;
+            if (!nameRegex.test(name)) {
+                setError('name', 'Допустимы только буквы, пробел и дефис.');
+                isValid = false;
+            } else if (name.split(/\s+/).length < 2) {
+                setError('name', 'Пожалуйста, укажите и имя, и фамилию.');
+                isValid = false;
+            }
+        }
+
+        // 5. Телефон — формат +7XXXXXXXXXX или 8XXXXXXXXXX
+        const phone = fields.phone.value.trim();
+        if (!phone) {
+            setError('phone', 'Укажите телефон для связи.');
+            isValid = false;
+        } else {
+            const phoneRegex = /^(?:\+7|8)\d{10}$/;
+            if (!phoneRegex.test(phone)) {
+                setError('phone', 'Телефон в формате +7XXXXXXXXXX или 8XXXXXXXXXX.');
+                isValid = false;
+            }
+        }
+
+        // 6. Email — формат name@example.com
+        const email = fields.email.value.trim();
+        if (!email) {
+            setError('email', 'Укажите e-mail.');
+            isValid = false;
+        } else {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                setError('email', 'Введите корректный e-mail (name@example.com).');
+                isValid = false;
+            }
+        }
+
+        // 7. Комментарий — необязателен, но не более 300 символов
+        const comment = fields.comment.value.trim();
+        if (comment.length > 300) {
+            setError('comment', 'Комментарий не должен быть длиннее 300 символов.');
+            isValid = false;
+        }
+
+        // Если есть ошибки — не отправляем форму и скроллим к первой
+        if (!isValid) {
+            e.preventDefault();
+
+            const firstErrorKey = Object.keys(errors)
+                .find(key => errors[key].style.visibility === 'visible');
+
+            if (firstErrorKey) {
+                fields[firstErrorKey].focus();
+                fields[firstErrorKey].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    });
+});
+</script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form  = document.querySelector('.exc-form');
+    if (!form) return;
+
+    const adultsInput   = form.elements['adults'];
+    const childrenInput = form.elements['children'];
+    const totalEl       = document.getElementById('excursionTotal');
+
+    const PRICE_ADULT   = 2500; 
+    const PRICE_CHILD   = 1800; 
+
+    function updateTotal() {
+        const adults   = parseInt(adultsInput.value || '0', 10);
+        const children = parseInt(childrenInput.value || '0', 10);
+
+        if (isNaN(adults) || isNaN(children) || (adults + children) === 0) {
+            totalEl.textContent = 'Итоговая стоимость будет рассчитана автоматически.';
+            totalEl.classList.remove('exc-total--warning');
+            return;
+        }
+
+        const total =
+            Math.max(adults, 0) * PRICE_ADULT +
+            Math.max(children, 0) * PRICE_CHILD;
+
+        totalEl.textContent = `Итоговая стоимость экскурсии: ${total.toLocaleString('ru-RU')} руб.`;
+
+        if (total > 50000) {
+            totalEl.classList.add('exc-total--warning');
+        } else {
+            totalEl.classList.remove('exc-total--warning');
+        }
+    }
+
+    adultsInput.addEventListener('input', updateTotal);
+    childrenInput.addEventListener('input', updateTotal);
+
+    updateTotal();
+});
+</script>
+</body>
+</html>

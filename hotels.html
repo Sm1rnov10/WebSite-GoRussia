@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>GoRussia — Отель</title>
+    <style>
+        /* ===== ОСНОВНЫЕ СТИЛИ ===== */
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            background: #f7f2e8;
+        }
+        header {
+            background: #5f6e60;
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #f7f2e8;
+        }
+        .logo a {
+            color: #f7f2e8;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .top-nav a {
+            color: #f7f2e8;
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        .top-nav a.active {
+            text-decoration: underline;
+        }
+        main {
+            max-width: 100%;
+            padding: 30px 20px;
+            box-sizing: border-box;
+        }
+
+        /* КАРТОЧКА ОТЕЛЯ */
+        .hotel-card {
+            background: white;
+            margin-bottom: 40px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .hotel-main {
+            display: grid;
+            grid-template-columns: 280px 1fr 220px;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .hotel-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .hotel-body {
+            padding-right: 15px;
+        }
+        .hotel-title {
+            margin-top: 0;
+            font-size: 24px;
+        }
+        .hotel-desc {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .hotel-tags-line p, .hotel-tags-line ul {
+            margin: 5px 0;
+        }
+        .hotel-tags-line ul {
+            list-style: none;
+            padding: 0;
+        }
+        .hotel-tags-line li {
+            display: inline-block;
+            margin-right: 15px;
+        }
+        .hotel-rating {
+            margin-top: 10px;
+        }
+        .stars {
+            color: #b8923b;
+        }
+        .hotel-price-block {
+            background: #b6bbb7;
+            padding: 15px;
+            text-align: center;
+        }
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .sub {
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        .address {
+            font-size: 11px;
+            margin-top: 10px;
+        }
+        .choose-room-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 0;
+            width: 100%;
+            border: 1px solid #5f6e60;
+            background: transparent;
+            color: #5f6e60;
+            cursor: pointer;
+            font-size: 12px;
+            text-transform: uppercase;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        /* ВКЛАДКИ */
+        .hotel-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+        .hotel-tab {
+            border: none;
+            background: #5f6e60;
+            color: #f4f1e8;
+            padding: 10px 0;
+            font-size: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background 0.2s;
+        }
+        .hotel-tab:hover {
+            background: #445048;
+        }
+
+        /* ГАЛЕРЕИ */
+        .hotel-gallery {
+            width: 100%;
+            margin: 0 auto 20px;
+            padding: 20px;
+            box-sizing: border-box;
+            background: #e8dcc0;
+            border: 4px solid #cfa762;
+            border-radius: 10px;
+            display: none;
+        }
+        .hotel-gallery--open {
+            display: block;
+        }
+        .gallery-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gallery-frame {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .gallery-image {
+            width: 100%;
+            max-width: 1000px;
+            height: auto;
+            display: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .gallery-image--active {
+            display: block;
+        }
+        .gallery-btn {
+            background: #5f6e60;
+            color: #fff;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+        .gallery-btn:hover {
+            background: #445048;
+        }
+        .gallery-btn--prev {
+            left: 10px;
+        }
+        .gallery-btn--next {
+            right: 10px;
+        }
+
+        /* ФОРМА ПОИСКА */
+        .hotel-search {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .hotel-search input {
+            border: none;
+            background: #f6ebdd;
+            padding: 10px;
+            font-size: 12px;
+            box-sizing: border-box;
+        }
+        .hotel-search input::placeholder {
+            text-transform: uppercase;
+        }
+        .hotel-search button {
+            border: none;
+            background: #5f6e60;
+            color: #f4f1e8;
+            font-size: 12px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        /* РЕЗУЛЬТАТЫ ПОИСКА */
+        .rooms-result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f7f2e8;
+            border-radius: 8px;
+        }
+        .room-card-result {
+            display: flex;
+            gap: 20px;
+            border-bottom: 1px solid #ddd;
+            padding: 15px 0;
+            align-items: center;
+        }
+        .room-card-result img {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .room-info {
+            flex: 1;
+        }
+        .room-price {
+            font-weight: bold;
+            font-size: 18px;
+            color: #2c5e2e;
+        }
+        .book-room-btn {
+            background: #5f6e60;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        /* АДАПТИВНОСТЬ */
+        @@media (max-width: 960px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .top-nav a {
+                margin-left: 0;
+                margin-right: 15px;
+            }
+            .hotel-main {
+                grid-template-columns: 1fr;
+            }
+            .hotel-price-block {
+                margin-top: 10px;
+            }
+            .hotel-tabs, .hotel-search {
+                grid-template-columns: 1fr 1fr;
+                row-gap: 6px;
+            }
+            .room-card-result {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        @@media (max-width: 600px) {
+            main {
+                padding: 20px 15px;
+            }
+            .hotel-tabs, .hotel-search {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ФУТЕР */
+        footer {
+            background: #5f6e60;
+            color: #f7f2e8;
+            padding: 40px 60px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+        footer ul {
+            list-style: none;
+            padding: 0;
+        }
+        footer li {
+            margin-bottom: 5px;
+        }
+        .contacts .social-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .footer-logo-circle {
+            background: #f7f2e8;
+            color: #5f6e60;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        @@media (max-width: 960px) {
+            footer {
+                grid-template-columns: 1fr;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="index.html">GoRussia</a></div>
+    <nav class="top-nav">
+        <a href="index.html">Главная</a>
+        <a href="tours.html">Подбор тура</a>
+        <a href="hotels.html" class="active">Отель</a>
+        <a href="excursions.html">Экскурсии</a>
+        <a href="hot.html">Горящие туры</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- ОТЕЛЬ 1: СОЧИ ПАРК ОТЕЛЬ -->
+    <article class="hotel-card" data-hotel-id="sochi">
+        <div class="hotel-main">
+            <div class="hotel-image">
+                <img src="img/7.webp" alt="Сочи Парк Отель">
+            </div>
+            <div class="hotel-body">
+                <h2 class="hotel-title">Сочи Парк Отель</h2>
+                <p class="hotel-desc">
+                    Расположен на закрытой территории с ухоженными зелёными зонами,
+                    спортивными площадками и прогулочными аллеями. До моря — 500 метров.
+                    В отеле несколько ресторанов, баров, бассейны, детские площадки,
+                    анимация и собственный пляж. Подходит для семейного отдыха и
+                    активных путешественников.
+                </p>
+                <div class="hotel-tags-line">
+                    <p>👨‍👩‍👧 Семейный отель</p>
+                </div>
+                <div class="hotel-tags-line">
+                    <ul>
+                        <li><strong>Комфорт</strong></li>
+                        <li>Рекомендуем: SPA, сауна, анимация и др.</li>
+                    </ul>
+                </div>
+                <div class="hotel-rating">
+                    <p>Рейтинг: 8,9 / 10</p>
+                    <p class="stars">★★★★☆</p>
+                </div>
+            </div>
+            <aside class="hotel-price-block">
+                <div>
+                    <div class="price">от 15 586 ₽</div>
+                    <div class="sub">спецпредложение на 3 ночи</div>
+                    <div class="address">
+                        г. Сочи, Краснодарский край, Сиреневый проезд, 1/6
+                    </div>
+                </div>
+                <button class="choose-room-btn">Выбрать номер</button>
+            </aside>
+        </div>
+
+        <div class="hotel-tabs">
+            <button class="hotel-tab photo-tab">ФОТО ОТЕЛЯ</button>
+            <button class="hotel-tab">ОТЗЫВЫ</button>
+            <button class="hotel-tab">НАШИ УСЛУГИ</button>
+            <button class="hotel-tab rooms-tab">ОБЗОР НОМЕРОВ</button>
+        </div>
+
+        <!-- Галерея отеля -->
+        <div class="hotel-gallery hotel-gallery--sochi">
+            <div class="gallery-wrapper">
+                <button class="gallery-btn gallery-btn--prev">‹</button>
+                <div class="gallery-frame">
+                    <img src="img/11.webp" class="gallery-image gallery-image--active" alt="Отель Сочи вид 1">
+                    <img src="img/12.webp" class="gallery-image" alt="Отель Сочи вид 2">
+                    <img src="img/13.webp" class="gallery-image" alt="Отель Сочи вид 3">
+                </div>
+                <button class="gallery-btn gallery-btn--next">›</button>
+            </div>
+        </div>
+
+        <!-- Галерея номеров -->
+        <div class="hotel-gallery hotel-rooms-gallery--sochi">
+            <div class="gallery-wrapper">
+                <button class="gallery-btn gallery-btn--prev">‹</button>
+                <div class="gallery-frame">
+                    <img src="img/10.jpg" class="gallery-image gallery-image--active" alt="Стандартный номер">
+                    <img src="img/10.webp" class="gallery-image" alt="Семейный номер">
+                    <img src="img/10.jpeg" class="gallery-image" alt="Номер с видом на море">
+                </div>
+                <button class="gallery-btn gallery-btn--next">›</button>
+            </div>
+        </div>
+
+        <!-- Форма поиска номеров -->
+        <div class="hotel-search">
+            <input type="date" class="checkin-date" placeholder="Дата заезда">
+            <input type="number" class="nights" min="1" placeholder="Длительность, ночей">
+            <input type="number" class="guests" min="1" placeholder="Кол-во гостей">
+            <button class="check-rooms-btn">Показать свободные номера</button>
+        </div>
+        <div class="rooms-result"></div>
+    </article>
+
+    <!-- ОТЕЛЬ 2: ОТЕЛЬ LOTTE -->
+    <article class="hotel-card" data-hotel-id="lotte">
+        <div class="hotel-main">
+            <div class="hotel-image">
+                <img src="img/6.jpg" alt="Отель Lotte">
+            </div>
+            <div class="hotel-body">
+                <h2 class="hotel-title">Отель Lotte</h2>
+                <p class="hotel-desc">
+                    7 Avenue Hotel &amp; SPA — пятизвездочный отель в центре Самары всего в 1 км от набережной реки Волги.
+                    120 комфортабельных номеров, бассейн 150 м²,
+                    а также ресторан с высоким качеством обслуживания создают для гостей роскошное место для уютного отдыха.
+                </p>
+                <div class="hotel-tags-line">
+                    <p>👨‍👩‍👧 Семейный отель</p>
+                </div>
+                <div class="hotel-tags-line">
+                    <ul>
+                        <li><strong>Комфорт</strong></li>
+                        <li>Рекомендуем: SPA, сауна, анимация и др.</li>
+                    </ul>
+                </div>
+                <div class="hotel-rating">
+                    <p>Рейтинг: 9,1 / 10</p>
+                    <p class="stars">★★★★★</p>
+                </div>
+            </div>
+            <aside class="hotel-price-block">
+                <div>
+                    <div class="price">от 15 586 ₽</div>
+                    <div class="sub">спецпредложение на 3 ночи</div>
+                    <div class="address">
+                        г. Самара, ул. Самарская, д.110
+                    </div>
+                </div>
+                <button class="choose-room-btn">Выбрать номер</button>
+            </aside>
+        </div>
+
+        <div class="hotel-tabs">
+            <button class="hotel-tab photo-tab">ФОТО ОТЕЛЯ</button>
+            <button class="hotel-tab">ОТЗЫВЫ</button>
+            <button class="hotel-tab">НАШИ УСЛУГИ</button>
+            <button class="hotel-tab rooms-tab">ОБЗОР НОМЕРОВ</button>
+        </div>
+
+        <!-- Галерея отеля -->
+        <div class="hotel-gallery hotel-gallery--lotte">
+            <div class="gallery-wrapper">
+                <button class="gallery-btn gallery-btn--prev">‹</button>
+                <div class="gallery-frame">
+                    <img src="img/lotte1.jpg" class="gallery-image gallery-image--active" alt="Lotte вид 1">
+                    <img src="img/lotte2.jpg" class="gallery-image" alt="Lotte вид 2">
+                    <img src="img/lotte3.jpg" class="gallery-image" alt="Lotte вид 3">
+                </div>
+                <button class="gallery-btn gallery-btn--next">›</button>
+            </div>
+        </div>
+
+        <!-- Галерея номеров -->
+        <div class="hotel-gallery hotel-rooms-gallery--lotte">
+            <div class="gallery-wrapper">
+                <button class="gallery-btn gallery-btn--prev">‹</button>
+                <div class="gallery-frame">
+                    <img src="img/10.jpg" class="gallery-image gallery-image--active" alt="Стандартный номер">
+                    <img src="img/10.webp" class="gallery-image" alt="Семейный номер">
+                    <img src="img/10.jpeg" class="gallery-image" alt="Люкс">
+                </div>
+                <button class="gallery-btn gallery-btn--next">›</button>
+            </div>
+        </div>
+
+        <!-- Форма поиска номеров -->
+        <div class="hotel-search">
+            <input type="date" class="checkin-date" placeholder="Дата заезда">
+            <input type="number" class="nights" min="1" placeholder="Длительность, ночей">
+            <input type="number" class="guests" min="1" placeholder="Кол-во гостей">
+            <button class="check-rooms-btn">Показать свободные номера</button>
+        </div>
+        <div class="rooms-result"></div>
+    </article>
+
+</main>
+
+<footer>
+    <div>
+        <p>Популярные направления</p>
+        <ul>
+            <li>Москва</li>
+            <li>Санкт-Петербург</li>
+            <li>Алтай</li>
+            <li>Кавказ</li>
+            <li>Байкал</li>
+        </ul>
+    </div>
+    <div class="contacts">
+        <p>О компании</p>
+        <p>Телефон: +7&nbsp;999&nbsp;999-99-99</p>
+        <p>E-mail: info@gorussia.ru</p>
+        <p>Ежедневно: 10:00–20:00 по Москве</p>
+        <div class="social-icons">
+            <div class="icon">VK</div>
+            <div class="icon">TG</div>
+            <div class="icon">▶</div>
+        </div>
+    </div>
+    <div class="footer-logo">
+        <div class="footer-logo-circle">GoRussia</div>
+        <div>Путешествуйте по России с любовью</div>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- Инициализация галерей (карусели) ---
+        function initGallery(galleryElement) {
+            if (!galleryElement) return;
+            const images = galleryElement.querySelectorAll('.gallery-image');
+            if (images.length === 0) return;
+            const prevBtn = galleryElement.querySelector('.gallery-btn--prev');
+            const nextBtn = galleryElement.querySelector('.gallery-btn--next');
+            let currentIndex = 0;
+
+            function showImage(index) {
+                images[currentIndex].classList.remove('gallery-image--active');
+                currentIndex = (index + images.length) % images.length;
+                images[currentIndex].classList.add('gallery-image--active');
+            }
+            if (prevBtn) prevBtn.addEventListener('click', () => showImage(currentIndex - 1));
+            if (nextBtn) nextBtn.addEventListener('click', () => showImage(currentIndex + 1));
+        }
+
+        // --- Обработка вкладок (переключение галерей) ---
+        const hotelCards = document.querySelectorAll('.hotel-card');
+        hotelCards.forEach(card => {
+            const photoTab = card.querySelector('.photo-tab');
+            const roomsTab = card.querySelector('.rooms-tab');
+            const photoGallery = card.querySelector('.hotel-gallery');
+            const roomsGallery = card.querySelector('.hotel-rooms-gallery');
+
+            if (photoTab && photoGallery) {
+                initGallery(photoGallery);
+                photoTab.addEventListener('click', () => {
+                    if (roomsGallery) roomsGallery.classList.remove('hotel-gallery--open');
+                    photoGallery.classList.toggle('hotel-gallery--open');
+                    if (photoGallery.classList.contains('hotel-gallery--open')) {
+                        photoGallery.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            }
+            if (roomsTab && roomsGallery) {
+                initGallery(roomsGallery);
+                roomsTab.addEventListener('click', () => {
+                    if (photoGallery) photoGallery.classList.remove('hotel-gallery--open');
+                    roomsGallery.classList.toggle('hotel-gallery--open');
+                    if (roomsGallery.classList.contains('hotel-gallery--open')) {
+                        roomsGallery.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            }
+        });
+
+        // --- Функция проверки доступности и отображения номеров с переходом на rooms.html ---
+        function checkRooms(card, checkinDate, nights, guests) {
+            const resultContainer = card.querySelector('.rooms-result');
+            resultContainer.innerHTML = '<div style="text-align:center; padding:20px;">Проверка свободных номеров...</div>';
+
+            setTimeout(() => {
+                const hotelId = card.dataset.hotelId;
+                let rooms = [];
+                if (hotelId === 'sochi') {
+                    rooms = [
+                        { type: 'Стандартный номер', price: 5800, image: 'img/10.jpg', capacity: 2 },
+                        { type: 'Семейный номер', price: 8500, image: 'img/10.webp', capacity: 3 },
+                        { type: 'Номер с видом на море', price: 12500, image: 'img/10.jpeg', capacity: 2 }
+                    ];
+                } else {
+                    rooms = [
+                        { type: 'Стандартный номер', price: 6200, image: 'img/10.jpg', capacity: 2 },
+                        { type: 'Полулюкс', price: 9900, image: 'img/10.webp', capacity: 3 },
+                        { type: 'Президентский люкс', price: 18500, image: 'img/10.jpeg', capacity: 4 }
+                    ];
+                }
+
+                const availableRooms = rooms.filter(room => room.capacity >= guests);
+                if (availableRooms.length === 0) {
+                    resultContainer.innerHTML = '<div class="rooms-result">К сожалению, нет свободных номеров, подходящих под ваши требования.</div>';
+                    return;
+                }
+
+                let html = '<div class="rooms-result"><h4>Доступные номера</h4>';
+                availableRooms.forEach(room => {
+                    const totalPrice = room.price * nights;
+                    const params = new URLSearchParams({
+                        hotel: hotelId,
+                        room: room.type,
+                        checkin: checkinDate,
+                        nights: nights,
+                        guests: guests
+                    }).toString();
+                    html += `
+                        <div class="room-card-result">
+                            <img src="${room.image}" alt="${room.type}">
+                            <div class="room-info">
+                                <strong>${room.type}</strong><br>
+                                Вместимость: до ${room.capacity} чел.<br>
+                                Цена за ночь: ${room.price} ₽
+                            </div>
+                            <div class="room-price">${totalPrice} ₽</div>
+                            <a href="rooms.html?${params}" class="book-room-btn">Забронировать</a>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                resultContainer.innerHTML = html;
+            }, 800);
+        }
+
+        // --- Обработка формы поиска ---
+        hotelCards.forEach(card => {
+            const checkBtn = card.querySelector('.check-rooms-btn');
+            if (!checkBtn) return;
+
+            checkBtn.addEventListener('click', () => {
+                const checkinDate = card.querySelector('.checkin-date').value;
+                const nights = parseInt(card.querySelector('.nights').value, 10);
+                const guests = parseInt(card.querySelector('.guests').value, 10);
+
+                if (!checkinDate) {
+                    alert('Пожалуйста, выберите дату заезда.');
+                    return;
+                }
+                if (isNaN(nights) || nights < 1) {
+                    alert('Введите корректное количество ночей.');
+                    return;
+                }
+                if (isNaN(guests) || guests < 1) {
+                    alert('Введите количество гостей.');
+                    return;
+                }
+
+                checkRooms(card, checkinDate, nights, guests);
+            });
+        });
+
+        // --- Кнопки "Выбрать номер" прокручивают к форме поиска ---
+        document.querySelectorAll('.choose-room-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const card = btn.closest('.hotel-card');
+                const searchForm = card.querySelector('.hotel-search');
+                if (searchForm) {
+                    searchForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    searchForm.style.transition = 'background 0.3s';
+                    searchForm.style.backgroundColor = '#f0e6d0';
+                    setTimeout(() => { searchForm.style.backgroundColor = ''; }, 1000);
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

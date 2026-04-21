@@ -1,0 +1,153 @@
+{
+  "Files": [
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\1.jfif",
+      "PackagePath": "staticwebassets\\img\\1.jfif"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\1.jpg",
+      "PackagePath": "staticwebassets\\img\\1.jpg"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\1.png",
+      "PackagePath": "staticwebassets\\img\\1.png"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\10.jpeg",
+      "PackagePath": "staticwebassets\\img\\10.jpeg"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\10.jpg",
+      "PackagePath": "staticwebassets\\img\\10.jpg"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\10.webp",
+      "PackagePath": "staticwebassets\\img\\10.webp"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\11.jpg",
+      "PackagePath": "staticwebassets\\img\\11.jpg"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\11.webp",
+      "PackagePath": "staticwebassets\\img\\11.webp"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\12.jpg",
+      "PackagePath": "staticwebassets\\img\\12.jpg"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\12.webp",
+      "PackagePath": "staticwebassets\\img\\12.webp"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\13.webp",
+      "PackagePath": "staticwebassets\\img\\13.webp"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\2.jfif",
+      "PackagePath": "staticwebassets\\img\\2.jfif"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\2.jpg",
+      "PackagePath": "staticwebassets\\img\\2.jpg"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\3.jpg",
+      "PackagePath": "staticwebassets\\img\\3.jpg"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\4.jpg",
+      "PackagePath": "staticwebassets\\img\\4.jpg"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\5.jpg",
+      "PackagePath": "staticwebassets\\img\\5.jpg"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\5.webp",
+      "PackagePath": "staticwebassets\\img\\5.webp"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\6.jpg",
+      "PackagePath": "staticwebassets\\img\\6.jpg"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\7.jpg",
+      "PackagePath": "staticwebassets\\img\\7.jpg"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\7.webp",
+      "PackagePath": "staticwebassets\\img\\7.webp"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\7711f560-e56a-4f66-b548-1ccc1c1f70bb.jpg",
+      "PackagePath": "staticwebassets\\img\\7711f560-e56a-4f66-b548-1ccc1c1f70bb.jpg"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\8.jpg",
+      "PackagePath": "staticwebassets\\img\\8.jpg"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\8.webp",
+      "PackagePath": "staticwebassets\\img\\8.webp"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\9.jpeg",
+      "PackagePath": "staticwebassets\\img\\9.jpeg"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\9.jpg",
+      "PackagePath": "staticwebassets\\img\\9.jpg"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\9.webp",
+      "PackagePath": "staticwebassets\\img\\9.webp"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\bb91e4ed-3893-4897-b73c-dfbbcda98cad.jpg",
+      "PackagePath": "staticwebassets\\img\\bb91e4ed-3893-4897-b73c-dfbbcda98cad.jpg"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\d494031a-cf4e-4e0f-8e6f-96d5bfe8b292.jpg",
+      "PackagePath": "staticwebassets\\img\\d494031a-cf4e-4e0f-8e6f-96d5bfe8b292.jpg"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\default.jpg",
+      "PackagePath": "staticwebassets\\img\\default.jpg"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\алтай.webp",
+      "PackagePath": "staticwebassets\\img\\алтай.webp"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\кавказ.webp",
+      "PackagePath": "staticwebassets\\img\\кавказ.webp"
+    },
+    {
+      "Id": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\карелия.webp",
+      "PackagePath": "staticwebassets\\img\\карелия.webp"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.MyTourSite.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.MyTourSite.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.build.MyTourSite.props",
+      "PackagePath": "build\\MyTourSite.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.buildMultiTargeting.MyTourSite.props",
+      "PackagePath": "buildMultiTargeting\\MyTourSite.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.buildTransitive.MyTourSite.props",
+      "PackagePath": "buildTransitive\\MyTourSite.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

@@ -1,0 +1,553 @@
+@model IEnumerable<MyTourSite.Models.Tour>
+@{
+    ViewData["Title"] = "Туры по России";
+    var filters = ViewBag.Filters as MyTourSite.Models.FilterViewModel ?? new MyTourSite.Models.FilterViewModel();
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoRussia — Подбор тура</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f9f9f9;
+        }
+        header, footer {
+            background: #2c3e2f;
+            color: #f7f2e8;
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo a { color: #f7f2e8; text-decoration: none; font-size: 24px; font-weight: bold; }
+        .top-nav a {
+            color: #f7f2e8;
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        .top-nav a.active { text-decoration: underline; }
+        .page-wrapper {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+            padding: 30px 60px 60px;
+        }
+        .filters {
+            background-color: #667366;
+            color: #f7f2e8;
+            padding: 20px 18px 25px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .filters-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        .filters-form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .filter-group {
+            border: 1px solid #f7f2e8;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+        }
+        .filter-label {
+            font-size: 13px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .range-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .range-input {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-width: 0;
+        }
+        .filter-select {
+            width: 100%;
+            font-size: 12px;
+            padding: 6px 8px;
+        }
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        .filter-option {
+            display: inline-block;
+            background: none;
+            border: 1px solid #f7f2e8;
+            color: #000000;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            text-align: center;
+            white-space: normal;
+            word-break: break-word;
+            flex: 1 0 auto;
+            min-width: 70px;
+            max-width: 100%;
+            transition: all 0.2s;
+        }
+        .filter-option.active {
+            background-color: #e8dcc6;
+            color: #2c3e2f;
+            border-color: #e8dcc6;
+        }
+        .filter-option:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toggle-switch input { display: none; }
+        .toggle-slider {
+            position: relative;
+            display: inline-block;
+            width: 38px;
+            height: 20px;
+            background-color: #ccc;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .toggle-slider:before {
+            content: "";
+            position: absolute;
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+        .toggle-switch input:checked + .toggle-slider { background-color: #3498db; }
+        .toggle-switch input:checked + .toggle-slider:before { transform: translateX(16px); }
+        .filters button, .filters-reset {
+            width: 100%;
+            padding: 8px 0;
+            font-size: 12px;
+            text-transform: uppercase;
+            background-color: #e8dcc6;
+            border: none;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+        .content-area h1 {
+            font-size: 30px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .sort-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .sort-options ul {
+            list-style: none;
+            display: flex;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+        }
+        .sort-link {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            text-transform: uppercase;
+            padding: 0;
+        }
+        .sort-link--active {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+        .search-box input {
+            padding: 6px 8px;
+            border: 1px solid #999;
+            border-right: none;
+            width: 220px;
+            font-size: 12px;
+        }
+        .search-box button {
+            border: 1px solid #999;
+            background-color: #e8dcc6;
+            width: 32px;
+            cursor: pointer;
+        }
+        .tour-card {
+            background: #fff;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .tour-card-inner {
+            display: grid;
+            grid-template-columns: 200px 1fr 220px;
+        }
+        .tour-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .tour-main {
+            padding: 15px;
+        }
+        .tour-main h2 {
+            font-size: 18px;
+            margin: 0 0 8px 0;
+        }
+        .tour-main p {
+            font-size: 13px;
+            margin: 5px 0;
+        }
+        .tour-side {
+            background-color: #b6bbb7;
+            padding: 16px 14px;
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+        }
+        .tour-price {
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .tour-side-line {
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+        .tour-btn {
+            display: inline-block;
+            margin-top: 12px;
+            background: #2c3e2f;
+            color: white;
+            padding: 6px 12px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 12px;
+            border-radius: 4px;
+        }
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            background: #f5f5f5;
+            margin-top: 20px;
+        }
+        footer {
+            background: #2c3e2f;
+            color: #f7f2e8;
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+        }
+        @@media (max-width: 960px) {
+            .page-wrapper { grid-template-columns: 1fr; }
+            .tour-card-inner { grid-template-columns: 1fr; }
+            header, footer { flex-direction: column; align-items: flex-start; }
+        }
+        @@media (max-width: 600px) {
+            .page-wrapper { padding: 20px; }
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            border-left: 4px solid #28a745;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="/">GoRussia</a></div>
+    <nav class="top-nav">
+        <a href="/Home">Главная</a>
+        <a href="/Tours">Подбор тура</a>
+        <a href="/Hotels">Отель</a>
+        <a href="/Excursions">Экскурсии</a>
+        <a href="/Hot">Горящие туры</a>
+    </nav>
+</header>
+
+<main class="page-wrapper">
+
+    <aside class="filters">
+        <div class="filters-title">Фильтры</div>
+        <form method="get" action="/Tours" class="filters-form" id="filtersForm">
+            <!-- Цена -->
+            <div class="filter-group">
+                <div class="filter-label">Цена, руб</div>
+                <div class="range-inputs">
+                    <input type="number" class="range-input" name="MinPrice" placeholder="от" value="@filters.MinPrice" step="1000">
+                    <input type="number" class="range-input" name="MaxPrice" placeholder="до" value="@filters.MaxPrice" step="1000">
+                </div>
+                <div class="filter-options" id="pricePresets">
+                    <button type="button" class="filter-option" data-min="0" data-max="50000">до 50 000</button>
+                    <button type="button" class="filter-option" data-min="50000" data-max="52000">50 000–52 000</button>
+                    <button type="button" class="filter-option" data-min="52000" data-max="100000">выше 52 000</button>
+                </div>
+            </div>
+
+            <!-- Длительность -->
+            <div class="filter-group">
+                <div class="filter-label">Продолжительность, дней</div>
+                <select class="filter-select" name="Duration">
+                    <option value="">Любая продолжительность</option>
+                    <option value="3" selected="@(filters.Duration == "3")">3 дня</option>
+                    <option value="4" selected="@(filters.Duration == "4")">4 дня</option>
+                    <option value="5-7" selected="@(filters.Duration == "5-7")">5–7 дней</option>
+                    <option value="8+" selected="@(filters.Duration == "8+")">8+ дней</option>
+                </select>
+            </div>
+
+            <!-- Проживание -->
+            <div class="filter-group">
+                <div class="filter-label">Проживание</div>
+                <div class="filter-options" id="accommodationFilter">
+                    <button type="button" class="filter-option" data-value="Отель">Отель</button>
+                    <button type="button" class="filter-option" data-value="Хостел">Хостел</button>
+                    <button type="button" class="filter-option" data-value="Кемпинг">Кемпинг</button>
+                    <button type="button" class="filter-option" data-value="Апартаменты">Апартаменты</button>
+                </div>
+                <input type="hidden" name="Accommodation" id="accommodationHidden" value="@filters.Accommodation" />
+            </div>
+
+            <!-- Комфорт -->
+            <div class="filter-group">
+                <div class="filter-label">Комфорт проживания</div>
+                <div class="filter-options" id="comfortFilter">
+                    <button type="button" class="filter-option" data-value="Эконом">Эконом</button>
+                    <button type="button" class="filter-option" data-value="Стандарт">Стандарт</button>
+                    <button type="button" class="filter-option" data-value="Комфорт">Комфорт</button>
+                    <button type="button" class="filter-option" data-value="Премиум">Премиум</button>
+                </div>
+                <input type="hidden" name="Comfort" id="comfortHidden" value="@filters.Comfort" />
+            </div>
+
+            <!-- Сложность -->
+            <div class="filter-group">
+                <div class="filter-label">Уровень сложности</div>
+                <div class="filter-options" id="difficultyFilter">
+                    <button type="button" class="filter-option" data-value="Легкий">Легкий</button>
+                    <button type="button" class="filter-option" data-value="Средний">Средний</button>
+                    <button type="button" class="filter-option" data-value="Сложный">Сложный</button>
+                    <button type="button" class="filter-option" data-value="Экстрим">Экстрим</button>
+                </div>
+                <input type="hidden" name="Difficulty" id="difficultyHidden" value="@filters.Difficulty" />
+            </div>
+
+            <!-- Размер группы -->
+            <div class="filter-group">
+                <div class="filter-label">Размер группы</div>
+                <div class="filter-options" id="groupSizeFilter">
+                    <button type="button" class="filter-option" data-value="1–5">1–5 чел</button>
+                    <button type="button" class="filter-option" data-value="6–10">6–10 чел</button>
+                    <button type="button" class="filter-option" data-value="11–15">11–15 чел</button>
+                    <button type="button" class="filter-option" data-value="16+">16+ чел</button>
+                </div>
+                <input type="hidden" name="GroupSize" id="groupSizeHidden" value="@filters.GroupSize" />
+            </div>
+
+            <button type="submit">Применить фильтры</button>
+            <button type="reset" class="filters-reset">Сбросить</button>
+        </form>
+    </aside>
+
+    <div class="content-area">
+        <h1>Туры по России</h1>
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+        <div style="text-align: right; margin-bottom: 15px;">
+            <a href="/Tours/Create" style="background: #2c3e2f; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px;">+ Добавить тур</a>
+        </div>
+        <div class="sort-bar">
+            <div class="sort-options">
+                <p>Сортировать по:</p>
+                <ul>
+                    <li><button type="button" class="sort-link @(filters.SortBy == "popularity" ? "sort-link--active" : "")" data-sort="popularity">популярности</button></li>
+                    <li><button type="button" class="sort-link @(filters.SortBy == "duration" ? "sort-link--active" : "")" data-sort="duration">длине</button></li>
+                    <li><button type="button" class="sort-link @(filters.SortBy == "date" ? "sort-link--active" : "")" data-sort="date">дате</button></li>
+                </ul>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" name="SearchText" placeholder="Поиск по названию" value="@filters.SearchText">
+                <button type="button" id="searchButton">🔍</button>
+            </div>
+        </div>
+
+        <div class="tours-list">
+            @if (!Model.Any())
+            {
+                <div class="no-results">🚫 По вашему запросу туров не найдено. Попробуйте изменить фильтры.</div>
+            }
+            else
+            {
+                @foreach (var tour in Model)
+                {
+                    <article class="tour-card">
+                        <div class="tour-card-inner">
+                            <div class="tour-image">
+                                <img src="@tour.ImageUrl" alt="@tour.Title">
+                            </div>
+                            <div class="tour-main">
+                                <h2>@tour.Title</h2>
+                                <p>@tour.Description</p>
+                                <div class="tour-meta"><p>@tour.MetaType</p></div>
+                                <div class="tour-bottom">
+                                    <div><p>Сложность: @tour.Difficulty</p></div>
+                                </div>
+                            </div>
+                            <div class="tour-side">
+                                <p class="tour-price">@tour.Price.ToString("N0") руб</p>
+                                <p class="tour-side-line">@tour.Duration дней / @(tour.Duration - 1) ночей</p>
+                                <p class="tour-side-line">Проживание: @tour.Accommodation</p>
+                                <p class="tour-side-line">Комфорт: @tour.Comfort</p>
+                                <p class="tour-side-line">Группа: @tour.GroupSize чел</p>
+                                <a href="/Tours/Details/@tour.Id" class="tour-btn">Смотреть тур</a>
+                            </div>
+                        </div>
+                    </article>
+                }
+            }
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div>
+        <p>Популярные направления</p>
+        <ul><li>Москва</li><li>Санкт-Петербург</li><li>Алтай</li><li>Кавказ</li><li>Байкал</li></ul>
+    </div>
+    <div class="contacts">
+        <p>О компании</p>
+        <p>Телефон: +7 999 999-99-99</p>
+        <p>E-mail: info@gorussia.ru</p>
+        <p>Ежедневно: 10:00–20:00 по Москве</p>
+        <div class="social-icons"><div class="icon">VK</div><div class="icon">TG</div><div class="icon">▶</div></div>
+    </div>
+    <div class="footer-logo">
+        <div class="footer-logo-circle">GoRussia</div>
+        <div>Путешествуйте по России с любовью</div>
+    </div>
+</footer>
+
+<script>
+    function setupButtonGroup(containerId, hiddenFieldId) {
+        const container = document.getElementById(containerId);
+        const hidden = document.getElementById(hiddenFieldId);
+        if (!container || !hidden) return;
+        const buttons = container.querySelectorAll('.filter-option');
+        const currentVal = hidden.value;
+        buttons.forEach(btn => {
+            if (btn.dataset.value === currentVal) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (this.classList.contains('active')) {
+                    this.classList.remove('active');
+                    hidden.value = '';
+                } else {
+                    buttons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    hidden.value = this.dataset.value;
+                }
+                document.getElementById('filtersForm').submit();
+            });
+        });
+    }
+
+    const pricePresets = document.querySelectorAll('#pricePresets .filter-option');
+    const minPriceInput = document.querySelector('input[name="MinPrice"]');
+    const maxPriceInput = document.querySelector('input[name="MaxPrice"]');
+    pricePresets.forEach(preset => {
+        preset.addEventListener('click', function(e) {
+            e.preventDefault();
+            minPriceInput.value = this.dataset.min;
+            maxPriceInput.value = this.dataset.max;
+            document.getElementById('filtersForm').submit();
+        });
+    });
+
+    const sortLinks = document.querySelectorAll('.sort-link');
+    sortLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const sortBy = this.dataset.sort;
+            const url = new URL(window.location.href);
+            url.searchParams.set('SortBy', sortBy);
+            window.location.href = url.toString();
+        });
+    });
+
+    const searchBtn = document.getElementById('searchButton');
+    const searchInput = document.getElementById('searchInput');
+    function applySearch() {
+        const url = new URL(window.location.href);
+        url.searchParams.set('SearchText', searchInput.value);
+        window.location.href = url.toString();
+    }
+    if (searchBtn) searchBtn.addEventListener('click', applySearch);
+    if (searchInput) searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') applySearch();
+    });
+
+    const resetBtn = document.querySelector('.filters-reset');
+    if (resetBtn) {
+        resetBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = '/Tours';
+        });
+    }
+
+    setupButtonGroup('accommodationFilter', 'accommodationHidden');
+    setupButtonGroup('comfortFilter', 'comfortHidden');
+    setupButtonGroup('difficultyFilter', 'difficultyHidden');
+    setupButtonGroup('groupSizeFilter', 'groupSizeHidden');
+</script>
+
+</body>
+</html>

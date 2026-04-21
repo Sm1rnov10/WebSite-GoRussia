@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>GoRussia — Выбор номера</title>
+    <style>
+        /* ===== ОСНОВНЫЕ СТИЛИ ===== */
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            background: #f7f2e8;
+        }
+        header {
+            background: #5f6e60;
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #f7f2e8;
+        }
+        .logo a {
+            color: #f7f2e8;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .top-nav a {
+            color: #f7f2e8;
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        .top-nav a.active {
+            text-decoration: underline;
+        }
+        main {
+            width: 100%;
+            padding: 30px 20px;
+            box-sizing: border-box;
+        }
+
+        /* Ссылка назад */
+        .back-link {
+            margin-bottom: 20px;
+        }
+        .back-link a {
+            color: #5f6e60;
+            text-decoration: none;
+        }
+
+        /* Заголовки */
+        .page-title {
+            font-size: 32px;
+            text-transform: uppercase;
+            margin: 0 0 10px 0;
+        }
+        .page-subtitle {
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* Краткая информация об отеле */
+        .hotel-brief {
+            background: #e4d0aa;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1.3fr 2fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .hotel-brief-image {
+            background: #c0c5c7;
+            height: 190px;
+            overflow: hidden;
+        }
+        .hotel-brief-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hotel-brief-text {
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .hotel-brief-title {
+            font-size: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .hotel-brief-line {
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        /* Список номеров */
+        .rooms-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .room-card {
+            background: #e4d0aa;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1.3fr 2.1fr 0.9fr;
+            gap: 20px;
+        }
+        .room-image {
+            background: #c0c5c7;
+            height: 160px;
+            overflow: hidden;
+        }
+        .room-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .room-main {
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .room-title {
+            font-size: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .room-desc {
+            margin-bottom: 10px;
+        }
+        .room-meta {
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+        .room-meta-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .room-meta-item {
+            margin-bottom: 4px;
+        }
+        .room-tags {
+            font-size: 11px;
+            margin-top: 8px;
+        }
+        .room-tags-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .room-tags-item {
+            display: inline-block;
+            margin-right: 12px;
+        }
+        .room-side {
+            background: #5f6e60;
+            color: #f7f2e8;
+            padding: 15px;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .room-price {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        .room-side-line {
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+        .room-form {
+            margin-top: 12px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .room-form input {
+            border: none;
+            background: #f6ebdd;
+            padding: 6px 8px;
+            font-size: 11px;
+            box-sizing: border-box;
+        }
+        .room-form input::placeholder {
+            text-transform: uppercase;
+        }
+        .room-select {
+            margin-top: 12px;
+            padding: 7px 0;
+            border: 1px solid #f7f2e8;
+            background: transparent;
+            color: #f7f2e8;
+            text-transform: uppercase;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+        }
+        .room-select:hover {
+            background: #f7f2e8;
+            color: #333028;
+        }
+        .availability-message {
+            margin-top: 10px;
+            font-size: 11px;
+            padding: 5px;
+            text-align: center;
+            background: #5f6e60;
+            color: #f7f2e8;
+            display: none;
+        }
+
+        /* Модальное окно */
+        .booking-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .booking-modal-content {
+            background: #e4d0aa;
+            padding: 25px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+        .booking-modal-content h3 {
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .booking-modal-content input {
+            width: 100%;
+            padding: 8px;
+            border: none;
+            background: #f6ebdd;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        .modal-buttons button {
+            padding: 8px 20px;
+            border: none;
+            cursor: pointer;
+            background: #5f6e60;
+            color: #f7f2e8;
+        }
+        .modal-buttons button:last-child {
+            background: #2e7d32;
+        }
+        .modal-message {
+            margin-top: 15px;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* Адаптивность */
+        @@media (max-width: 960px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .top-nav a {
+                margin-left: 0;
+                margin-right: 15px;
+            }
+            .hotel-brief {
+                grid-template-columns: 1fr;
+            }
+            .room-card {
+                grid-template-columns: 1fr;
+            }
+            .room-side {
+                margin-top: 10px;
+            }
+        }
+        @@media (max-width: 600px) {
+            main {
+                padding: 20px 15px;
+            }
+        }
+
+        /* Футер */
+        footer {
+            background: #5f6e60;
+            color: #f7f2e8;
+            padding: 40px 60px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+        footer ul {
+            list-style: none;
+            padding: 0;
+        }
+        footer li {
+            margin-bottom: 5px;
+        }
+        .contacts .social-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .footer-logo-circle {
+            background: #f7f2e8;
+            color: #5f6e60;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        @@media (max-width: 960px) {
+            footer {
+                grid-template-columns: 1fr;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="index.html">GoRussia</a></div>
+    <nav class="top-nav">
+        <a href="index.html">Главная</a>
+        <a href="tours.html">Подбор тура</a>
+        <a href="hotels.html" class="active">Отель</a>
+        <a href="excursions.html">Экскурсии</a>
+        <a href="hot.html">Горящие туры</a>
+    </nav>
+</header>
+
+<main>
+    <p class="back-link">← <a href="hotels.html">Вернуться к отелям</a></p>
+    <h1 class="page-title">Выбор номера</h1>
+    <p class="page-subtitle">
+        Выберите подходящий тип номера в отеле «Сочи Парк Отель». Для бронирования укажите даты и количество гостей.
+    </p>
+
+    <!-- Краткое описание отеля -->
+    <div class="hotel-brief">
+        <div class="hotel-brief-image">
+            <img src="img/7.webp" alt="Сочи Парк Отель">
+        </div>
+        <div class="hotel-brief-text">
+            <p class="hotel-brief-title">Сочи Парк Отель</p>
+            <p>
+                Большой семейный курорт рядом с Олимпийским парком и набережной. Ухоженная территория, несколько бассейнов,
+                рестораны, анимация для детей и собственный оборудованный пляж.
+            </p>
+            <p class="hotel-brief-line">До моря: около 500 метров</p>
+            <p class="hotel-brief-line">Адрес: г. Сочи, Краснодарский край, Сиреневый проезд, 1/6</p>
+        </div>
+    </div>
+
+    <!-- Список номеров -->
+    <div class="rooms-list">
+        <!-- Стандартный номер -->
+        <article class="room-card" data-room-type="Стандартный номер">
+            <div class="room-image">
+                <img src="img/10.jpg" alt="Стандартный номер">
+            </div>
+            <div class="room-main">
+                <p class="room-title">Стандартный номер</p>
+                <p class="room-desc">
+                    Уютный номер с одной большой кроватью или двумя раздельными, рабочим столом и собственной ванной комнатой.
+                    Подходит для пары или одного гостя.
+                </p>
+                <div class="room-meta">
+                    <ul class="room-meta-list">
+                        <li class="room-meta-item">Площадь: 18–20 м²</li>
+                        <li class="room-meta-item">Вместимость: до 2 гостей</li>
+                        <li class="room-meta-item">Вид: на территорию отеля</li>
+                    </ul>
+                </div>
+                <div class="room-tags">
+                    <ul class="room-tags-list">
+                        <li class="room-tags-item">Wi-Fi</li>
+                        <li class="room-tags-item">Кондиционер</li>
+                        <li class="room-tags-item">Телевизор</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="room-side">
+                <div>
+                    <p class="room-price">от 3 900 ₽ / ночь</p>
+                    <p class="room-side-line">Завтраки включены</p>
+                    <p class="room-side-line">Бесплатная отмена за 7 дней</p>
+                </div>
+                <form class="room-form">
+                    <input type="date" name="date_from" placeholder="Заезд">
+                    <input type="date" name="date_to" placeholder="Выезд">
+                    <input type="number" name="guests" min="1" placeholder="Гости">
+                    <input type="number" name="children" min="0" placeholder="Дети">
+                </form>
+                <button type="button" class="room-select">Проверить доступность</button>
+                <div class="availability-message"></div>
+            </aside>
+        </article>
+
+        <!-- Семейный номер -->
+        <article class="room-card" data-room-type="Семейный номер">
+            <div class="room-image">
+                <img src="img/10.webp" alt="Семейный номер">
+            </div>
+            <div class="room-main">
+                <p class="room-title">Семейный номер</p>
+                <p class="room-desc">
+                    Просторный номер с большой двуспальной кроватью и дополнительным диваном-кроватью.
+                    Отличный вариант для отдыха с детьми.
+                </p>
+                <div class="room-meta">
+                    <ul class="room-meta-list">
+                        <li class="room-meta-item">Площадь: 25–27 м²</li>
+                        <li class="room-meta-item">Вместимость: до 3 взрослых или 2 взрослых + 2 ребёнка</li>
+                        <li class="room-meta-item">Вид: частично на море, частично на территорию</li>
+                    </ul>
+                </div>
+                <div class="room-tags">
+                    <ul class="room-tags-list">
+                        <li class="room-tags-item">Детская кроватка по запросу</li>
+                        <li class="room-tags-item">Wi-Fi</li>
+                        <li class="room-tags-item">Кондиционер</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="room-side">
+                <div>
+                    <p class="room-price">от 5 200 ₽ / ночь</p>
+                    <p class="room-side-line">Завтрак + ужин</p>
+                    <p class="room-side-line">Детская анимация включена</p>
+                </div>
+                <form class="room-form">
+                    <input type="date" name="date_from" placeholder="Заезд">
+                    <input type="date" name="date_to" placeholder="Выезд">
+                    <input type="number" name="guests" min="1" placeholder="Гости">
+                    <input type="number" name="children" min="0" placeholder="Дети">
+                </form>
+                <button type="button" class="room-select">Проверить доступность</button>
+                <div class="availability-message"></div>
+            </aside>
+        </article>
+
+        <!-- Номер с видом на море -->
+        <article class="room-card" data-room-type="Номер с видом на море">
+            <div class="room-image">
+                <img src="img/10.jpeg" alt="Номер с видом на море">
+            </div>
+            <div class="room-main">
+                <p class="room-title">Номер с видом на море</p>
+                <p class="room-desc">
+                    Комфортный номер с балконом и прямым видом на море. Идеально для тех, кто хочет встречать рассветы
+                    и закаты у воды.
+                </p>
+                <div class="room-meta">
+                    <ul class="room-meta-list">
+                        <li class="room-meta-item">Площадь: около 22 м²</li>
+                        <li class="room-meta-item">Вместимость: до 2 гостей</li>
+                        <li class="room-meta-item">Вид: море / побережье</li>
+                    </ul>
+                </div>
+                <div class="room-tags">
+                    <ul class="room-tags-list">
+                        <li class="room-tags-item">Балкон</li>
+                        <li class="room-tags-item">Wi-Fi</li>
+                        <li class="room-tags-item">Кондиционер</li>
+                        <li class="room-tags-item">Чайный набор</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="room-side">
+                <div>
+                    <p class="room-price">от 6 300 ₽ / ночь</p>
+                    <p class="room-side-line">Завтрак включён</p>
+                    <p class="room-side-line">Бесплатный поздний выезд при наличии мест</p>
+                </div>
+                <form class="room-form">
+                    <input type="date" name="date_from" placeholder="Заезд">
+                    <input type="date" name="date_to" placeholder="Выезд">
+                    <input type="number" name="guests" min="1" placeholder="Гости">
+                    <input type="number" name="children" min="0" placeholder="Дети">
+                </form>
+                <button type="button" class="room-select">Проверить доступность</button>
+                <div class="availability-message"></div>
+            </aside>
+        </article>
+    </div>
+</main>
+
+<footer>
+    <div>
+        <p>Популярные направления</p>
+        <ul>
+            <li>Москва</li>
+            <li>Санкт-Петербург</li>
+            <li>Алтай</li>
+            <li>Кавказ</li>
+            <li>Байкал</li>
+        </ul>
+    </div>
+    <div class="contacts">
+        <p>О компании</p>
+        <p>Телефон: +7&nbsp;999&nbsp;999-99-99</p>
+        <p>E-mail: info@gorussia.ru</p>
+        <p>Ежедневно: 10:00–20:00 по Москве</p>
+        <div class="social-icons">
+            <div class="icon">VK</div>
+            <div class="icon">TG</div>
+            <div class="icon">▶</div>
+        </div>
+    </div>
+    <div class="footer-logo">
+        <div class="footer-logo-circle">GoRussia</div>
+        <div>Путешествуйте по России с любовью</div>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- Получение параметров из URL (для предзаполнения формы, но без автоматической проверки) ---
+        function getUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                hotel: params.get('hotel'),
+                room: params.get('room'),
+                checkin: params.get('checkin'),
+                nights: params.get('nights') ? parseInt(params.get('nights'), 10) : null,
+                guests: params.get('guests') ? parseInt(params.get('guests'), 10) : null
+            };
+        }
+
+        const urlParams = getUrlParams();
+
+        // Функция для установки дат в форме (если передан checkin и nights)
+        function setDates(form, checkinDate, nights) {
+            if (!checkinDate || !nights) return false;
+            const dateFromInput = form.querySelector('[name="date_from"]');
+            const dateToInput = form.querySelector('[name="date_to"]');
+            if (dateFromInput && dateToInput) {
+                dateFromInput.value = checkinDate;
+                const checkin = new Date(checkinDate);
+                const checkout = new Date(checkin);
+                checkout.setDate(checkin.getDate() + nights);
+                const year = checkout.getFullYear();
+                const month = String(checkout.getMonth() + 1).padStart(2, '0');
+                const day = String(checkout.getDate()).padStart(2, '0');
+                dateToInput.value = `${year}-${month}-${day}`;
+                return true;
+            }
+            return false;
+        }
+
+        // Если передан тип номера, находим соответствующую карточку и заполняем форму (без автоматической проверки)
+        if (urlParams.room && urlParams.checkin && urlParams.nights && urlParams.guests) {
+            let targetCard = null;
+            const allCards = document.querySelectorAll('.room-card');
+            for (let card of allCards) {
+                const roomTitleElem = card.querySelector('.room-title');
+                if (roomTitleElem && roomTitleElem.textContent.trim() === urlParams.room) {
+                    targetCard = card;
+                    break;
+                }
+            }
+            if (targetCard) {
+                const form = targetCard.querySelector('.room-form');
+                if (form) {
+                    setDates(form, urlParams.checkin, urlParams.nights);
+                    const guestsInput = form.querySelector('[name="guests"]');
+                    if (guestsInput && urlParams.guests) {
+                        guestsInput.value = urlParams.guests;
+                    }
+                }
+            }
+        }
+
+        // --- Функция для отображения модального окна бронирования ---
+        function showBookingModal(roomType, dateFrom, dateTo, guests, children) {
+            const modal = document.createElement('div');
+            modal.className = 'booking-modal';
+            modal.innerHTML = `
+                <div class="booking-modal-content">
+                    <h3>Подтверждение бронирования</h3>
+                    <div>
+                        <p><strong>Номер:</strong> ${roomType}</p>
+                        <p><strong>Дата заезда:</strong> ${dateFrom}</p>
+                        <p><strong>Дата выезда:</strong> ${dateTo}</p>
+                        <p><strong>Гостей:</strong> ${guests} взрослых, ${children || 0} детей</p>
+                    </div>
+                    <div>
+                        <label><strong>Ваше имя:</strong></label>
+                        <input type="text" id="guestName" placeholder="Иван Иванов">
+                        <label style="margin-top: 10px; display: block;"><strong>Телефон:</strong></label>
+                        <input type="tel" id="guestPhone" placeholder="+7XXXXXXXXXX">
+                    </div>
+                    <div class="modal-buttons">
+                        <button id="cancelBooking">Отмена</button>
+                        <button id="confirmBooking">Подтвердить</button>
+                    </div>
+                    <div class="modal-message" id="bookingMessage"></div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            const cancelBtn = modal.querySelector('#cancelBooking');
+            const confirmBtn = modal.querySelector('#confirmBooking');
+            const messageDiv = modal.querySelector('#bookingMessage');
+
+            cancelBtn.addEventListener('click', () => modal.remove());
+            confirmBtn.addEventListener('click', () => {
+                const name = modal.querySelector('#guestName').value.trim();
+                const phone = modal.querySelector('#guestPhone').value.trim();
+                if (!name || !phone) {
+                    messageDiv.textContent = 'Пожалуйста, заполните имя и телефон.';
+                    messageDiv.style.color = '#b00020';
+                    return;
+                }
+                messageDiv.textContent = 'Отправка данных бронирования...';
+                messageDiv.style.color = '#333028';
+                // Эмуляция отправки на сервер
+                setTimeout(() => {
+                    messageDiv.textContent = '✓ Бронирование успешно подтверждено! На указанный телефон придет SMS с деталями.';
+                    messageDiv.style.color = '#2e7d32';
+                    setTimeout(() => modal.remove(), 3000);
+                }, 1000);
+            });
+        }
+
+        // --- Обработка кнопок "Проверить доступность" для всех карточек (только по клику) ---
+        const roomCards = document.querySelectorAll('.room-card');
+        roomCards.forEach(card => {
+            const checkBtn = card.querySelector('.room-select');
+            const form = card.querySelector('.room-form');
+            const msgDiv = card.querySelector('.availability-message');
+            const roomTitle = card.querySelector('.room-title').textContent.trim();
+
+            if (!checkBtn) return;
+
+            checkBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const dateFrom = form.querySelector('[name="date_from"]').value;
+                const dateTo = form.querySelector('[name="date_to"]').value;
+                const guests = form.querySelector('[name="guests"]').value;
+                const children = form.querySelector('[name="children"]').value;
+
+                // Валидация
+                if (!dateFrom || !dateTo) {
+                    msgDiv.textContent = 'Пожалуйста, укажите даты заезда и выезда.';
+                    msgDiv.style.display = 'block';
+                    msgDiv.style.backgroundColor = '#b00020';
+                    return;
+                }
+                if (!guests || parseInt(guests) < 1) {
+                    msgDiv.textContent = 'Пожалуйста, укажите количество гостей.';
+                    msgDiv.style.display = 'block';
+                    msgDiv.style.backgroundColor = '#b00020';
+                    return;
+                }
+
+                msgDiv.textContent = 'Проверка доступности...';
+                msgDiv.style.display = 'block';
+                msgDiv.style.backgroundColor = '#5f6e60';
+
+                // Эмуляция запроса к серверу
+                setTimeout(() => {
+                    const today = new Date();
+                    const checkIn = new Date(dateFrom);
+                    const checkOut = new Date(dateTo);
+                    if (checkIn < today || checkOut <= checkIn) {
+                        msgDiv.textContent = '✗ Указаны некорректные даты.';
+                        msgDiv.style.backgroundColor = '#b00020';
+                        return;
+                    }
+
+                    // 70% шанс, что номер доступен (эмуляция)
+                    const available = Math.random() > 0.3;
+                    if (available) {
+                        msgDiv.textContent = '✓ Номер доступен для бронирования!';
+                        msgDiv.style.backgroundColor = '#2e7d32';
+                        // Меняем кнопку на "Забронировать"
+                        const newBtn = checkBtn.cloneNode(true);
+                        checkBtn.parentNode.replaceChild(newBtn, checkBtn);
+                        newBtn.textContent = 'Забронировать';
+                        newBtn.style.backgroundColor = '#f7f2e8';
+                        newBtn.style.color = '#333028';
+                        newBtn.addEventListener('click', () => {
+                            showBookingModal(roomTitle, dateFrom, dateTo, guests, children);
+                        });
+                    } else {
+                        msgDiv.textContent = '✗ Номер недоступен на выбранные даты.';
+                        msgDiv.style.backgroundColor = '#b00020';
+                    }
+                }, 800);
+            });
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+@model MyTourSite.Models.Tour
+@{
+    ViewData["Title"] = "Добавление нового тура";
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoRussia — Добавить тур</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f9f9f9;
+        }
+        header, footer {
+            background: #2c3e2f;
+            color: #f7f2e8;
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo a { color: #f7f2e8; text-decoration: none; font-size: 24px; font-weight: bold; }
+        .top-nav a {
+            color: #f7f2e8;
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        main { max-width: 1400px; margin: 0 auto; padding: 30px 60px; }
+        .form-container {
+            background: #e4d0aa;
+            padding: 25px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .field-description {
+            font-size: 12px;
+            color: #555;
+            margin-top: 3px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            border: none;
+            background: #f6ebdd;
+        }
+        .text-danger {
+            color: #b00020;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        button {
+            background: #2c3e2f;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn-secondary {
+            background: #5f6e60;
+            margin-left: 10px;
+            display: inline-block;
+            padding: 10px 20px;
+            color: white;
+            text-decoration: none;
+        }
+        footer {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        footer ul { list-style: none; padding: 0; }
+        .footer-logo-circle {
+            background: #f7f2e8;
+            color: #2c3e2f;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        @@media (max-width: 960px) {
+            header, footer { flex-direction: column; align-items: flex-start; }
+            footer { grid-template-columns: 1fr; text-align: center; }
+            main { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="/">GoRussia</a></div>
+    <nav class="top-nav">
+        <a href="/">Главная</a>
+        <a href="/Tours">Подбор тура</a>
+        <a href="/Hotels">Отель</a>
+        <a href="/Excursions">Экскурсии</a>
+        <a href="/Hot">Горящие туры</a>
+    </nav>
+</header>
+
+<main>
+    <div class="form-container">
+        <h1>➕ Добавление нового тура</h1>
+        <form method="post" action="/Tours/Create" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label>Название тура</label>
+                <input type="text" name="Title" placeholder="Например: Загадочный Алтай" />
+                <div class="field-description">Короткое и запоминающееся название тура.</div>
+            </div>
+
+            <div class="form-group">
+                <label>Описание</label>
+                <textarea name="Description" rows="3" placeholder="Опишите программу, ключевые особенности..."></textarea>
+                <div class="field-description">Подробное описание того, что ждёт путешественников.</div>
+            </div>
+
+            <div class="form-group">
+                <label>Цена (руб)</label>
+                <input type="number" name="Price" step="1000" placeholder="Цена в рублях" />
+                <div class="field-description">Стоимость тура на одного человека (руб).</div>
+            </div>
+
+            <div class="form-group">
+                <label>Продолжительность (дней)</label>
+                <input type="number" name="Duration" min="1" placeholder="Количество дней" />
+                <div class="field-description">Продолжительность тура в днях.</div>
+            </div>
+
+            <div class="form-group">
+                <label>Дата начала</label>
+                <input type="date" name="Date" />
+                <div class="field-description">Дата начала тура (не может быть в прошлом).</div>
+            </div>
+
+            <div class="form-group">
+                <label>Тип проживания</label>
+                <select name="Accommodation">
+                    <option value="">-- Выберите тип проживания --</option>
+                    <option value="Отель">Отель</option>
+                    <option value="Хостел">Хостел</option>
+                    <option value="Кемпинг">Кемпинг</option>
+                    <option value="Апартаменты">Апартаменты</option>
+                </select>
+                <div class="field-description">Где будут ночевать туристы.</div>
+            </div>
+
+            <div class="form-group">
+                <label>Уровень комфорта</label>
+                <select name="Comfort">
+                    <option value="">-- Уровень комфорта --</option>
+                    <option value="Эконом">Эконом</option>
+                    <option value="Стандарт">Стандарт</option>
+                    <option value="Комфорт">Комфорт</option>
+                    <option value="Премиум">Премиум</option>
+                </select>
+                <div class="field-description">Качество проживания и обслуживания.</div>
+            </div>
+
+            <div class="form-group">
+                <label>Сложность маршрута</label>
+                <select name="Difficulty">
+                    <option value="">-- Сложность маршрута --</option>
+                    <option value="Легкий">Легкий</option>
+                    <option value="Средний">Средний</option>
+                    <option value="Сложный">Сложный</option>
+                    <option value="Экстрим">Экстрим</option>
+                </select>
+                <div class="field-description">Физическая нагрузка и подготовка.</div>
+            </div>
+
+            <div class="form-group">
+                <label>Размер группы</label>
+                <select name="GroupSize">
+                    <option value="">-- Размер группы --</option>
+                    <option value="1–5">1–5 чел</option>
+                    <option value="6–10">6–10 чел</option>
+                    <option value="11–15">11–15 чел</option>
+                    <option value="16+">16+ чел</option>
+                </select>
+                <div class="field-description">Количество человек в группе.</div>
+            </div>
+
+            <div class="form-group">
+                <label>Категория тура</label>
+                <input type="text" name="MetaType" placeholder="Экскурсионный тур, Активный тур, Гастрономический..." />
+                <div class="field-description">Категория тура для фильтрации.</div>
+            </div>
+
+            <div class="form-group">
+                <label>Изображение тура</label>
+                <input type="file" name="imageFile" accept="image/jpeg,image/png,image/gif,image/webp" />
+                <div class="field-description">Загрузите фотографию (JPG, PNG, GIF, WEBP до 2 МБ). Если не выбрано, будет установлено изображение-заглушка.</div>
+            </div>
+
+            <div class="form-group">
+                <button type="submit">✅ Сохранить тур</button>
+                <a href="/Tours" class="btn-secondary">❌ Отмена</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer>
+    <div>
+        <p>Популярные направления</p>
+        <ul><li>Москва</li><li>Санкт-Петербург</li><li>Алтай</li><li>Кавказ</li><li>Байкал</li></ul>
+    </div>
+    <div class="contacts">
+        <p>О компании</p>
+        <p>Телефон: +7 999 999-99-99</p>
+        <p>E-mail: info@gorussia.ru</p>
+        <p>Ежедневно: 10:00–20:00 по Москве</p>
+    </div>
+    <div class="footer-logo">
+        <div class="footer-logo-circle">GoRussia</div>
+        <div>Путешествуйте по России с любовью</div>
+    </div>
+</footer>
+
+</body>
+</html>

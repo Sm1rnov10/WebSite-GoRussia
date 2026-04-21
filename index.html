@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <title>GoRussia — Туры по России</title>
+    <style>
+        /* Hero */
+        .hero {
+            background-color: #f2e7d3;
+            padding: 40px 60px 60px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 56px;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .hero-title div {
+            display: block;
+        }
+
+        .hero-subtitle {
+            margin-top: 20px;
+            font-size: 16px;
+            max-width: 420px;
+        }
+
+        .hero-image {
+            border-radius: 4px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 10px;
+        }
+
+        .hero-image img {
+            max-height: 95%;
+        }
+
+        /* Welcome block */
+        .welcome {
+            background-color: #667366;
+            color: #f7f2e8;
+            padding: 40px 60px 50px;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 40px;
+        }
+
+        .welcome h2 {
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .welcome-text p {
+            margin-bottom: 14px;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .welcome-img-placeholder {
+            background-color: #c0c5c1;
+            height: 210px;
+        }
+
+
+        /* Cities block */
+        .cities {
+            background-color: #f2e7d3;
+            padding: 30px 60px 40px;
+        }
+
+        .cities h2 {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .cities-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .city-card {
+            background-color: #c0c5c1;
+            height: 150px;
+            border-bottom: 14px solid #cfa762;
+        }
+
+        /* Long text section */
+        .about-section {
+            background-color: #f2e7d3;
+            padding: 10px 60px 40px;
+        }
+
+        .about-section h2 {
+            margin: 25px 0 10px;
+            font-size: 20px;
+        }
+
+        .about-section h3 {
+            margin: 20px 0 8px;
+            font-size: 18px;
+        }
+
+        .about-section p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .about-section ul {
+            margin: 5px 0 15px 20px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        @@media (max-width: 900px) {
+            .hero,
+            .welcome {
+                grid-template-columns: 1fr;
+            }
+
+            .cities-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            footer {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-logo {
+                justify-self: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="index.html">GoRussia</a></div>
+    <nav class="top-nav">
+        <a href="index.html" class="active">Главная</a>
+        <a href="tours.html">Подбор тура</a>
+        <a href="hotels.html">Отель</a>
+        <a href="excursions.html">Экскурсии</a>
+        <a href="hot.html">Горящие туры</a>
+    </nav>
+</header>
+
+<main>
+    <div class="hero">
+        <div class="hero-text">
+        <h1 class="hero-title">
+           ТУРЫ ПО РОССИИ
+        </h1>
+            <p class="hero-subtitle">
+                GoRussia — это онлайн-сервис для тех, кто мечтает увидеть
+                настоящую Россию: от северных берегов Белого моря до песчаных
+                пляжей Черноморского побережья.
+            </p>
+        </div>
+        <div class="hero-image">
+            <img src="img/1.jpg" alt="">
+        </div>
+    </div>
+
+    <div class="welcome">
+        <div class="welcome-text">
+            <h2>Добро пожаловать в мир путешествий по России</h2>
+            <p>
+                Этот сайт создан для тех, кто хочет увидеть живую, настоящую и
+                удивительно разнообразную Россию. Мы не просто предлагаем туры —
+                мы собираем истории, впечатления и маршруты, которые помогают
+                заново взглянуть на знакомую карту страны. Наши авторские
+                путешествия соединяют в себе комфорт, безопасность и атмосферу
+                настоящего открытия.
+            </p>
+            <p>
+                Команда GoRussia каждый сезон лично исследует новые направления,
+                беседует с гидами и местными жителями, тестирует маршруты и
+                проверяет отели. Благодаря этому вы получаете актуальные
+                программы, в которых учтены мелочи: удобное время выезда,
+                продуманные пересадки, оптимальный ритм экскурсий и свободных
+                дней для самостоятельных прогулок.
+            </p>
+            <p>
+                Мы верим, что путешествие по России может быть таким же ярким и
+                комфортным, как поездка в любую европейскую страну. В наших
+                турах сочетаются древние города Золотого кольца, динамичная
+                Москва, изысканный Санкт-Петербург, дикий Байкал, горный Алтай,
+                кавказские курорты и морской отдых на побережье. Каждый найдёт
+                формат по душе: семейные каникулы, романтический уикенд, активный
+                треккинг в горах или познавательный тур выходного дня.
+            </p>
+        </div>
+        <div class="welcome-img">
+           <img width="1100px" src="img/5.webp" alt="">
+        </div>
+    </div>
+
+    <!-- Города и курорты -->
+    <div class="cities">
+        <h2>Города и курорты</h2>
+<div class="cities-cards">
+    <div class="city-card"><img src="img/2.jpg" alt=""></div>
+    <div class="city-card"><img src="img/3.jpg" alt=""></div>
+    <div class="city-card"><img src="img/4.jpg" alt=""></div>
+    <div class="city-card"><img src="img/5.jpg" alt=""></div>
+</div>
+</div>
+
+    <div class="about-section">
+        <h2>Почему стоит выбирать путешествия по России вместе с GoRussia</h2>
+        <p>
+            Главная цель нашего проекта — показать, что Россия может быть
+            комфортным, гостеприимным и вдохновляющим направлением для отдыха
+            в любое время года. Мы помогаем путешественникам открыть знакомые
+            с детства названия по-новому: пройтись по маленьким улочкам старых
+            купеческих городов, почувствовать свежий ветер северных морей,
+            увидеть, как рассвет окрашивает вершины Кавказа и как тихо шумит
+            тайга у берегов Байкала.
+        </p>
+        <p>
+            На главной странице мы собираем ключевую информацию о сервисе,
+            чтобы с первых минут вы понимали, чего ожидать от сотрудничества.
+            Здесь вы найдёте идеи готовых маршрутов, подборки популярных
+            направлений, сезонные предложения и советы по планированию отдыха.
+            Все тексты написаны живым русским языком и регулярно обновляются,
+            поэтому «Главная» — это не просто витрина туров, а своего рода
+            путеводитель по возможностям путешествий внутри страны.
+        </p>
+
+        <h3>Форматы поездок</h3>
+        <p>
+            Мы предлагаем как классические экскурсионные туры, так и
+            нестандартные маршруты. Среди них:
+        </p>
+        <ul>
+            <li>туры выходного дня в Москву, Санкт-Петербург и города Золотого кольца;</li>
+            <li>морской отдых и экскурсии на курортах Черноморского побережья;</li>
+            <li>активные программы на Алтае, в Карелии и на Камчатке;</li>
+            <li>семейные путешествия с мягкой программой и анимацией для детей;</li>
+            <li>индивидуальные туры, полностью составленные под ваши пожелания.</li>
+        </ul>
+
+        <h3>Как найти удобный тур</h3>
+        <p>
+            В верхнем меню раздел «Подбор тура» поможет быстро найти подходящий
+            вариант по дате, бюджету и формату отдыха. В блоке «Отель+перелёт»
+            собраны пакетные предложения с уже включёнными авиабилетами.
+            Раздел «Экскурсии» подойдёт тем, кто планирует поездку
+            самостоятельно, но хочет разнообразить её тематическими программами:
+            гастрономическими, историческими, архитектурными или природными
+            маршрутами.
+        </p>
+        <p>
+            Для тех, кто любит спонтанные решения, создана рубрика «Горящие
+            туры». Здесь появляются выгодные предложения с вылетом в ближайшие
+            дни. Мы всегда подробно описываем, что включено в стоимость,
+            какие дополнительные расходы стоит предусмотреть и какие документы
+            могут понадобиться.
+        </p>
+
+        <p>
+            Мы стремимся к тому, чтобы ваш первый визит на сайт сразу же
+            превратился в начало будущего путешествия. Если у вас возникнут
+            вопросы, менеджеры GoRussia помогут подобрать маршрут, расскажут
+            о нюансах климата, посоветуют оптимальную продолжительность тура
+            и дадут рекомендации по подготовке к поездке. Откройте для себя
+            Россию заново — и пусть ваша следующая история путешествия начнётся
+            именно с этой главной страницы.
+        </p>
+    </div>
+
+</main>
+
+<footer>
+    <div>
+        <p>Популярные направления</p>
+        <ul>
+            <li>Москва</li>
+            <li>Санкт-Петербург</li>
+            <li>Алтай</li>
+            <li>Кавказ</li>
+            <li>Байкал</li>
+        </ul>
+    </div>
+
+    <div class="contacts">
+        <p>О компании</p>
+        <p>Телефон: +7&nbsp;999&nbsp;999-99-99</p>
+        <p>E-mail: info@gorussia.ru</p>
+        <p>Ежедневно: 10:00–20:00 по Москве</p>
+        <div class="social-icons">
+            <div class="icon">VK</div>
+            <div class="icon">TG</div>
+            <div class="icon">▶</div>
+        </div>
+    </div>
+
+    <div class="footer-logo">
+        <div class="footer-logo-circle">
+            GoRussia
+        </div>
+        <div>Путешествуйте по России с любовью</div>
+    </div>
+</footer>
+
+</body>
+</html>

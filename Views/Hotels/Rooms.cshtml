@@ -1,0 +1,147 @@
+@model List<MyTourSite.Models.Room>
+@{
+    var hotel = ViewBag.Hotel as MyTourSite.Models.Hotel;
+    ViewData["Title"] = $"Номера отеля {hotel?.Name}";
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoRussia — @hotel?.Name</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f9f9f9;
+        }
+        header, footer {
+            background: #2c3e2f;
+            color: #f7f2e8;
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo a { color: #f7f2e8; text-decoration: none; font-size: 24px; font-weight: bold; }
+        .top-nav a {
+            color: #f7f2e8;
+            text-decoration: none;
+            margin-left: 20px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        main { max-width: 1400px; margin: 0 auto; padding: 30px 60px; }
+        .room-card {
+            background: #e4d0aa;
+            margin-bottom: 20px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 200px 1fr 220px;
+            gap: 20px;
+        }
+        .room-image img { width: 100%; height: 150px; object-fit: cover; }
+        .room-price { font-size: 20px; font-weight: bold; }
+        .room-form input { width: 100%; margin-bottom: 6px; padding: 6px; }
+        .room-form button {
+            background: #2c3e2f;
+            color: white;
+            border: none;
+            padding: 6px;
+            width: 100%;
+            cursor: pointer;
+        }
+        footer {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        footer ul { list-style: none; padding: 0; }
+        .footer-logo-circle {
+            background: #f7f2e8;
+            color: #2c3e2f;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        @@media (max-width: 960px) {
+            .room-card { grid-template-columns: 1fr; }
+            header, footer { flex-direction: column; align-items: flex-start; }
+            footer { grid-template-columns: 1fr; text-align: center; }
+            main { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="/">GoRussia</a></div>
+    <nav class="top-nav">
+        <a href="/">Главная</a>
+        <a href="/Tours">Подбор тура</a>
+        <a href="/Hotels" class="active">Отель</a>
+        <a href="/Excursions">Экскурсии</a>
+        <a href="/Hot">Горящие туры</a>
+    </nav>
+</header>
+
+<main>
+    <p><a href="/Hotels">← Вернуться к отелям</a></p>
+    <h1>@hotel?.Name</h1>
+    <p>@hotel?.Description</p>
+
+    <div class="rooms-list">
+        @foreach (var room in Model)
+        {
+            <div class="room-card">
+                <div class="room-image"><img src="@room.ImageUrl" alt="@room.Type"></div>
+                <div>
+                    <h3>@room.Type</h3>
+                    <p>@room.Description</p>
+                    <p>Площадь: @room.Area м² · Вместимость: до @room.Capacity чел</p>
+                    <p>Оснащение: @room.Features</p>
+                </div>
+                <div>
+                    <div class="room-price">@room.PricePerNight.ToString("N0") ₽ / ночь</div>
+                    <form method="post" action="/Booking/Room" class="room-form">
+                        <input type="hidden" name="roomId" value="@room.Id" />
+                        <input type="date" name="checkin" required placeholder="Заезд" />
+                        <input type="number" name="nights" min="1" required placeholder="Ночей" />
+                        <input type="number" name="guests" min="1" required placeholder="Гостей" />
+                        <button type="submit">Забронировать</button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+</main>
+
+<footer>
+    <div>
+        <p>Популярные направления</p>
+        <ul><li>Москва</li><li>Санкт-Петербург</li><li>Алтай</li><li>Кавказ</li><li>Байкал</li></ul>
+    </div>
+    <div class="contacts">
+        <p>О компании</p>
+        <p>Телефон: +7 999 999-99-99</p>
+        <p>E-mail: info@gorussia.ru</p>
+        <p>Ежедневно: 10:00–20:00 по Москве</p>
+    </div>
+    <div class="footer-logo">
+        <div class="footer-logo-circle">GoRussia</div>
+        <div>Путешествуйте по России с любовью</div>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,3421 @@
+{
+  "Version": 1,
+  "Hash": "GKzwRSSmbmzim8qb3kQkmYKgQCK7sM8E2y1u7A1Uaa0=",
+  "Source": "MyTourSite",
+  "BasePath": "_content/MyTourSite",
+  "Mode": "Default",
+  "ManifestType": "Publish",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "MyTourSite\\wwwroot",
+      "Source": "MyTourSite",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\1.jfif",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/1#[.{fingerprint}]?.jfif",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "wn479h5xuk",
+      "Integrity": "pM/Pzs8eKdKG8iCRZ7jMN8tW2jHdqbwEEF3IUKtWrUg=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\1.jfif"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\1.jpg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/1#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "b8zfhf4s9e",
+      "Integrity": "G+164+rmiLoNSfpzFPfYN5IGcVdTTuQNgaSNgypT9bk=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\1.jpg"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\1.png",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/1#[.{fingerprint}]?.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "151hl5bvsv",
+      "Integrity": "+wadxfVQ9xTPy5GaF/641zUgjbbSaPZihZunCzZCYXM=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\1.png"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\10.jpeg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/10#[.{fingerprint}]?.jpeg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "zxo9r4wf7w",
+      "Integrity": "hzFEG84Cy+Ny31uAmOvajk2uLljfL2DiYA6oM5GvAW0=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\10.jpeg"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\10.jpg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/10#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "8fycywzg1t",
+      "Integrity": "REtd9NUoMOYaSmxFU8FcWt4Fa+jyUOASHk77rb1X3Fw=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\10.jpg"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\10.webp",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/10#[.{fingerprint}]?.webp",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "l6r2k5tyn5",
+      "Integrity": "HQ6cvgSfCgkXAgHMto0Pi1re44vUOONVPmLlVBVegJo=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\10.webp"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\11.jpg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/11#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "70kg0sec03",
+      "Integrity": "uWaw4xOSVUzlIwITSgPitfLiIb6cCq6f1tP0XNZ9OaI=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\11.jpg"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\11.webp",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/11#[.{fingerprint}]?.webp",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "90cowcacej",
+      "Integrity": "ycIQcrISFZphBCpuhKEs2Otxps1lxcBzIonxS9d8LjU=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\11.webp"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\12.jpg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/12#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "8gbmsjef64",
+      "Integrity": "iLRZ+hRYlS28J/m5Ghm12TP1kO9Dblp0QplqUl378zg=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\12.jpg"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\12.webp",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/12#[.{fingerprint}]?.webp",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "e60po3cefk",
+      "Integrity": "JhGE2fctH+wFB/Ax0XfaE+KKhsLrwNA9sHQKP7nUa2s=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\12.webp"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\13.webp",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/13#[.{fingerprint}]?.webp",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "qd6ozzlu6p",
+      "Integrity": "TnXodwKtC3kNAXLZxteU4hwEbaww4WJRIyEBIwcxyQI=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\13.webp"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\2.jfif",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/2#[.{fingerprint}]?.jfif",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "hk5tmagg87",
+      "Integrity": "cf9r9a7uF/0x/ZTFpHH4HWhz1b0WoU7QUvSTwJ4FntA=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\2.jfif"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\2.jpg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/2#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "w3kex1i2gp",
+      "Integrity": "tJ3NqiXXaoSlzQ/9uqdpPeF55UKgUntqCE93pUs8o/U=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\2.jpg"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\3.jpg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/3#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "dn4mxyfuto",
+      "Integrity": "90WucCk8c5CLYJCMsBtwoFKT/6mMHRISqnNFIbbH0+Y=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\3.jpg"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\4.jpg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/4#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "lyhzh6vbvc",
+      "Integrity": "U4FEKgw1il7GJJVXAoQFN5XQ7TFc6vHjTRUJPTfYhgI=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\4.jpg"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\5.jpg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/5#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "eapahelmc5",
+      "Integrity": "euipEU4xl1fJ5Rgvdd2jPnw+e99OOfWLCMGr4RFWal8=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\5.jpg"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\5.webp",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/5#[.{fingerprint}]?.webp",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "ze6lgzp27t",
+      "Integrity": "RWBSF3PA48OqKtOp8d38iJEeEIRwSxXUUEc6j7Z3yic=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\5.webp"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\6.jpg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/6#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "lbpceiy6b7",
+      "Integrity": "MQHc78W4XdUNBaDeXaY50hJ1uUXpJ3AHWvqp1DAzeZw=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\6.jpg"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\7.jpg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/7#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "xz7kib9mtr",
+      "Integrity": "gyx1fh7XezSHWqEAmo/PijCigrUWlxJXCwU6CLi+WpI=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\7.jpg"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\7.webp",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/7#[.{fingerprint}]?.webp",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "l7r1qzrw8l",
+      "Integrity": "/0lVkOgLTaj8G2QIQDVSvn3K+Jhp+UEXH34puHXQZaE=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\7.webp"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\7711f560-e56a-4f66-b548-1ccc1c1f70bb.jpg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/7711f560-e56a-4f66-b548-1ccc1c1f70bb#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "qxr4qu7v7f",
+      "Integrity": "bijDPZ5I1hk59QFo75PtZGVEqUZ2sgelbIml4A0JixQ=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\7711f560-e56a-4f66-b548-1ccc1c1f70bb.jpg"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\8.jpg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/8#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "z6c1vr3sss",
+      "Integrity": "BRFNiAKSu3TJOFrgYleeW7H/D5jSCzhGgrMWrbtq7oI=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\8.jpg"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\8.webp",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/8#[.{fingerprint}]?.webp",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "6hnf55yj22",
+      "Integrity": "ZqKG+VlvyknWrbWrI41IZnl+CzR9qIJCckEs2shL/G0=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\8.webp"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\9.jpeg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/9#[.{fingerprint}]?.jpeg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "0zqo7bxx14",
+      "Integrity": "dJ4dNxPBjWmOhYwAo8q+qS3jgGbuDefhwcK4GU66FdM=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\9.jpeg"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\9.jpg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/9#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "8eqwapn5lf",
+      "Integrity": "YLRLGvHJmne5F5IzY++g4LS9kKO+3MauEygkKFb+Y4M=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\9.jpg"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\9.webp",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/9#[.{fingerprint}]?.webp",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "qf9tf5epn5",
+      "Integrity": "Bpic1cHWHq10T5mHjOFk3ux3Vmb41XO7yYohfXXiSts=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\9.webp"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\алтай.webp",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/алтай#[.{fingerprint}]?.webp",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "8boa216690",
+      "Integrity": "bKAh90QEUB6O2mHoX/b55cpJO6nHKS0XSogGrbdXBNc=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\алтай.webp"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\кавказ.webp",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/кавказ#[.{fingerprint}]?.webp",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "6mfsnmxngy",
+      "Integrity": "8mJDs//XMFbL6IC94gSxwtkYAQ+Oh2S9gy61n1ExlOg=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\кавказ.webp"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\карелия.webp",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/карелия#[.{fingerprint}]?.webp",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "n0ckm36gpg",
+      "Integrity": "15vpcmwrrG0pThLC2t6sVYh+AVoAZU7rQEvfvsGO1w4=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\карелия.webp"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\bb91e4ed-3893-4897-b73c-dfbbcda98cad.jpg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/bb91e4ed-3893-4897-b73c-dfbbcda98cad#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "4j00hfyp7u",
+      "Integrity": "UFDJvF8c/nmZY0uy17laoZwwflXhCWRohle8ySSk1uo=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\bb91e4ed-3893-4897-b73c-dfbbcda98cad.jpg"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\d494031a-cf4e-4e0f-8e6f-96d5bfe8b292.jpg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/d494031a-cf4e-4e0f-8e6f-96d5bfe8b292#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "4j00hfyp7u",
+      "Integrity": "UFDJvF8c/nmZY0uy17laoZwwflXhCWRohle8ySSk1uo=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\d494031a-cf4e-4e0f-8e6f-96d5bfe8b292.jpg"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\default.jpg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/default#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "qxr4qu7v7f",
+      "Integrity": "bijDPZ5I1hk59QFo75PtZGVEqUZ2sgelbIml4A0JixQ=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\default.jpg"
+    },
+    {
+      "Identity": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\f8cc1bc1-0beb-454a-bcb0-39031818f5b2.jpg",
+      "SourceId": "MyTourSite",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\",
+      "BasePath": "_content/MyTourSite",
+      "RelativePath": "img/f8cc1bc1-0beb-454a-bcb0-39031818f5b2#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "qxr4qu7v7f",
+      "Integrity": "bijDPZ5I1hk59QFo75PtZGVEqUZ2sgelbIml4A0JixQ=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\f8cc1bc1-0beb-454a-bcb0-39031818f5b2.jpg"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "img/1.151hl5bvsv.png",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\1.png",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "313208"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/png"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"+wadxfVQ9xTPy5GaF/641zUgjbbSaPZihZunCzZCYXM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Nov 2025 15:46:41 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "151hl5bvsv"
+        },
+        {
+          "Name": "label",
+          "Value": "img/1.png"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-+wadxfVQ9xTPy5GaF/641zUgjbbSaPZihZunCzZCYXM="
+        }
+      ]
+    },
+    {
+      "Route": "img/1.b8zfhf4s9e.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\1.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "263405"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"G+164+rmiLoNSfpzFPfYN5IGcVdTTuQNgaSNgypT9bk=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Nov 2025 15:59:46 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "b8zfhf4s9e"
+        },
+        {
+          "Name": "label",
+          "Value": "img/1.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-G+164+rmiLoNSfpzFPfYN5IGcVdTTuQNgaSNgypT9bk="
+        }
+      ]
+    },
+    {
+      "Route": "img/1.jfif",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\1.jfif",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "62710"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/pjpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"pM/Pzs8eKdKG8iCRZ7jMN8tW2jHdqbwEEF3IUKtWrUg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 09:12:57 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-pM/Pzs8eKdKG8iCRZ7jMN8tW2jHdqbwEEF3IUKtWrUg="
+        }
+      ]
+    },
+    {
+      "Route": "img/1.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\1.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "263405"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"G+164+rmiLoNSfpzFPfYN5IGcVdTTuQNgaSNgypT9bk=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Nov 2025 15:59:46 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-G+164+rmiLoNSfpzFPfYN5IGcVdTTuQNgaSNgypT9bk="
+        }
+      ]
+    },
+    {
+      "Route": "img/1.png",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\1.png",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "313208"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/png"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"+wadxfVQ9xTPy5GaF/641zUgjbbSaPZihZunCzZCYXM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Nov 2025 15:46:41 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-+wadxfVQ9xTPy5GaF/641zUgjbbSaPZihZunCzZCYXM="
+        }
+      ]
+    },
+    {
+      "Route": "img/1.wn479h5xuk.jfif",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\1.jfif",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "62710"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/pjpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"pM/Pzs8eKdKG8iCRZ7jMN8tW2jHdqbwEEF3IUKtWrUg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 09:12:57 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "wn479h5xuk"
+        },
+        {
+          "Name": "label",
+          "Value": "img/1.jfif"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-pM/Pzs8eKdKG8iCRZ7jMN8tW2jHdqbwEEF3IUKtWrUg="
+        }
+      ]
+    },
+    {
+      "Route": "img/10.8fycywzg1t.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\10.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "165872"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"REtd9NUoMOYaSmxFU8FcWt4Fa+jyUOASHk77rb1X3Fw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 15:15:16 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "8fycywzg1t"
+        },
+        {
+          "Name": "label",
+          "Value": "img/10.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-REtd9NUoMOYaSmxFU8FcWt4Fa+jyUOASHk77rb1X3Fw="
+        }
+      ]
+    },
+    {
+      "Route": "img/10.jpeg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\10.jpeg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "54524"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"hzFEG84Cy+Ny31uAmOvajk2uLljfL2DiYA6oM5GvAW0=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 15:15:56 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-hzFEG84Cy+Ny31uAmOvajk2uLljfL2DiYA6oM5GvAW0="
+        }
+      ]
+    },
+    {
+      "Route": "img/10.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\10.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "165872"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"REtd9NUoMOYaSmxFU8FcWt4Fa+jyUOASHk77rb1X3Fw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 15:15:16 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-REtd9NUoMOYaSmxFU8FcWt4Fa+jyUOASHk77rb1X3Fw="
+        }
+      ]
+    },
+    {
+      "Route": "img/10.l6r2k5tyn5.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\10.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "76492"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"HQ6cvgSfCgkXAgHMto0Pi1re44vUOONVPmLlVBVegJo=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 15:15:32 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "l6r2k5tyn5"
+        },
+        {
+          "Name": "label",
+          "Value": "img/10.webp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-HQ6cvgSfCgkXAgHMto0Pi1re44vUOONVPmLlVBVegJo="
+        }
+      ]
+    },
+    {
+      "Route": "img/10.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\10.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "76492"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"HQ6cvgSfCgkXAgHMto0Pi1re44vUOONVPmLlVBVegJo=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 15:15:32 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-HQ6cvgSfCgkXAgHMto0Pi1re44vUOONVPmLlVBVegJo="
+        }
+      ]
+    },
+    {
+      "Route": "img/10.zxo9r4wf7w.jpeg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\10.jpeg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "54524"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"hzFEG84Cy+Ny31uAmOvajk2uLljfL2DiYA6oM5GvAW0=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 15:15:56 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "zxo9r4wf7w"
+        },
+        {
+          "Name": "label",
+          "Value": "img/10.jpeg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-hzFEG84Cy+Ny31uAmOvajk2uLljfL2DiYA6oM5GvAW0="
+        }
+      ]
+    },
+    {
+      "Route": "img/11.70kg0sec03.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\11.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "136459"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"uWaw4xOSVUzlIwITSgPitfLiIb6cCq6f1tP0XNZ9OaI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 09:11:21 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "70kg0sec03"
+        },
+        {
+          "Name": "label",
+          "Value": "img/11.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-uWaw4xOSVUzlIwITSgPitfLiIb6cCq6f1tP0XNZ9OaI="
+        }
+      ]
+    },
+    {
+      "Route": "img/11.90cowcacej.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\11.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "40046"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ycIQcrISFZphBCpuhKEs2Otxps1lxcBzIonxS9d8LjU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 01 Dec 2025 13:53:40 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "90cowcacej"
+        },
+        {
+          "Name": "label",
+          "Value": "img/11.webp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-ycIQcrISFZphBCpuhKEs2Otxps1lxcBzIonxS9d8LjU="
+        }
+      ]
+    },
+    {
+      "Route": "img/11.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\11.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "136459"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"uWaw4xOSVUzlIwITSgPitfLiIb6cCq6f1tP0XNZ9OaI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 09:11:21 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-uWaw4xOSVUzlIwITSgPitfLiIb6cCq6f1tP0XNZ9OaI="
+        }
+      ]
+    },
+    {
+      "Route": "img/11.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\11.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "40046"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ycIQcrISFZphBCpuhKEs2Otxps1lxcBzIonxS9d8LjU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 01 Dec 2025 13:53:40 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-ycIQcrISFZphBCpuhKEs2Otxps1lxcBzIonxS9d8LjU="
+        }
+      ]
+    },
+    {
+      "Route": "img/12.8gbmsjef64.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\12.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "164456"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"iLRZ+hRYlS28J/m5Ghm12TP1kO9Dblp0QplqUl378zg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 09:12:36 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "8gbmsjef64"
+        },
+        {
+          "Name": "label",
+          "Value": "img/12.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-iLRZ+hRYlS28J/m5Ghm12TP1kO9Dblp0QplqUl378zg="
+        }
+      ]
+    },
+    {
+      "Route": "img/12.e60po3cefk.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\12.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "52008"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"JhGE2fctH+wFB/Ax0XfaE+KKhsLrwNA9sHQKP7nUa2s=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 01 Dec 2025 13:54:02 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "e60po3cefk"
+        },
+        {
+          "Name": "label",
+          "Value": "img/12.webp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-JhGE2fctH+wFB/Ax0XfaE+KKhsLrwNA9sHQKP7nUa2s="
+        }
+      ]
+    },
+    {
+      "Route": "img/12.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\12.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "164456"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"iLRZ+hRYlS28J/m5Ghm12TP1kO9Dblp0QplqUl378zg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 09:12:36 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-iLRZ+hRYlS28J/m5Ghm12TP1kO9Dblp0QplqUl378zg="
+        }
+      ]
+    },
+    {
+      "Route": "img/12.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\12.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "52008"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"JhGE2fctH+wFB/Ax0XfaE+KKhsLrwNA9sHQKP7nUa2s=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 01 Dec 2025 13:54:02 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-JhGE2fctH+wFB/Ax0XfaE+KKhsLrwNA9sHQKP7nUa2s="
+        }
+      ]
+    },
+    {
+      "Route": "img/13.qd6ozzlu6p.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\13.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "30984"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"TnXodwKtC3kNAXLZxteU4hwEbaww4WJRIyEBIwcxyQI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 01 Dec 2025 13:54:21 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "qd6ozzlu6p"
+        },
+        {
+          "Name": "label",
+          "Value": "img/13.webp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-TnXodwKtC3kNAXLZxteU4hwEbaww4WJRIyEBIwcxyQI="
+        }
+      ]
+    },
+    {
+      "Route": "img/13.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\13.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "30984"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"TnXodwKtC3kNAXLZxteU4hwEbaww4WJRIyEBIwcxyQI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 01 Dec 2025 13:54:21 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-TnXodwKtC3kNAXLZxteU4hwEbaww4WJRIyEBIwcxyQI="
+        }
+      ]
+    },
+    {
+      "Route": "img/2.hk5tmagg87.jfif",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\2.jfif",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "44577"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/pjpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"cf9r9a7uF/0x/ZTFpHH4HWhz1b0WoU7QUvSTwJ4FntA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 09:13:23 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "hk5tmagg87"
+        },
+        {
+          "Name": "label",
+          "Value": "img/2.jfif"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-cf9r9a7uF/0x/ZTFpHH4HWhz1b0WoU7QUvSTwJ4FntA="
+        }
+      ]
+    },
+    {
+      "Route": "img/2.jfif",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\2.jfif",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "44577"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/pjpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"cf9r9a7uF/0x/ZTFpHH4HWhz1b0WoU7QUvSTwJ4FntA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 09:13:23 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-cf9r9a7uF/0x/ZTFpHH4HWhz1b0WoU7QUvSTwJ4FntA="
+        }
+      ]
+    },
+    {
+      "Route": "img/2.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\2.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "180285"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tJ3NqiXXaoSlzQ/9uqdpPeF55UKgUntqCE93pUs8o/U=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Nov 2025 16:11:15 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-tJ3NqiXXaoSlzQ/9uqdpPeF55UKgUntqCE93pUs8o/U="
+        }
+      ]
+    },
+    {
+      "Route": "img/2.w3kex1i2gp.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\2.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "180285"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tJ3NqiXXaoSlzQ/9uqdpPeF55UKgUntqCE93pUs8o/U=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Nov 2025 16:11:15 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "w3kex1i2gp"
+        },
+        {
+          "Name": "label",
+          "Value": "img/2.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-tJ3NqiXXaoSlzQ/9uqdpPeF55UKgUntqCE93pUs8o/U="
+        }
+      ]
+    },
+    {
+      "Route": "img/3.dn4mxyfuto.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\3.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "145506"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"90WucCk8c5CLYJCMsBtwoFKT/6mMHRISqnNFIbbH0+Y=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Nov 2025 16:11:47 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "dn4mxyfuto"
+        },
+        {
+          "Name": "label",
+          "Value": "img/3.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-90WucCk8c5CLYJCMsBtwoFKT/6mMHRISqnNFIbbH0+Y="
+        }
+      ]
+    },
+    {
+      "Route": "img/3.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\3.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "145506"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"90WucCk8c5CLYJCMsBtwoFKT/6mMHRISqnNFIbbH0+Y=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Nov 2025 16:11:47 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-90WucCk8c5CLYJCMsBtwoFKT/6mMHRISqnNFIbbH0+Y="
+        }
+      ]
+    },
+    {
+      "Route": "img/4.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\4.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "378920"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"U4FEKgw1il7GJJVXAoQFN5XQ7TFc6vHjTRUJPTfYhgI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Nov 2025 16:12:25 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-U4FEKgw1il7GJJVXAoQFN5XQ7TFc6vHjTRUJPTfYhgI="
+        }
+      ]
+    },
+    {
+      "Route": "img/4.lyhzh6vbvc.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\4.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "378920"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"U4FEKgw1il7GJJVXAoQFN5XQ7TFc6vHjTRUJPTfYhgI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Nov 2025 16:12:25 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "lyhzh6vbvc"
+        },
+        {
+          "Name": "label",
+          "Value": "img/4.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-U4FEKgw1il7GJJVXAoQFN5XQ7TFc6vHjTRUJPTfYhgI="
+        }
+      ]
+    },
+    {
+      "Route": "img/5.eapahelmc5.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\5.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "246585"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"euipEU4xl1fJ5Rgvdd2jPnw+e99OOfWLCMGr4RFWal8=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Nov 2025 16:12:49 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "eapahelmc5"
+        },
+        {
+          "Name": "label",
+          "Value": "img/5.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-euipEU4xl1fJ5Rgvdd2jPnw+e99OOfWLCMGr4RFWal8="
+        }
+      ]
+    },
+    {
+      "Route": "img/5.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\5.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "246585"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"euipEU4xl1fJ5Rgvdd2jPnw+e99OOfWLCMGr4RFWal8=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Nov 2025 16:12:49 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-euipEU4xl1fJ5Rgvdd2jPnw+e99OOfWLCMGr4RFWal8="
+        }
+      ]
+    },
+    {
+      "Route": "img/5.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\5.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "610202"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"RWBSF3PA48OqKtOp8d38iJEeEIRwSxXUUEc6j7Z3yic=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Nov 2025 16:13:12 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-RWBSF3PA48OqKtOp8d38iJEeEIRwSxXUUEc6j7Z3yic="
+        }
+      ]
+    },
+    {
+      "Route": "img/5.ze6lgzp27t.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\5.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "610202"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"RWBSF3PA48OqKtOp8d38iJEeEIRwSxXUUEc6j7Z3yic=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Nov 2025 16:13:12 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "ze6lgzp27t"
+        },
+        {
+          "Name": "label",
+          "Value": "img/5.webp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-RWBSF3PA48OqKtOp8d38iJEeEIRwSxXUUEc6j7Z3yic="
+        }
+      ]
+    },
+    {
+      "Route": "img/6.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\6.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "115235"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"MQHc78W4XdUNBaDeXaY50hJ1uUXpJ3AHWvqp1DAzeZw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 13:20:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-MQHc78W4XdUNBaDeXaY50hJ1uUXpJ3AHWvqp1DAzeZw="
+        }
+      ]
+    },
+    {
+      "Route": "img/6.lbpceiy6b7.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\6.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "115235"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"MQHc78W4XdUNBaDeXaY50hJ1uUXpJ3AHWvqp1DAzeZw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 13:20:00 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "lbpceiy6b7"
+        },
+        {
+          "Name": "label",
+          "Value": "img/6.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-MQHc78W4XdUNBaDeXaY50hJ1uUXpJ3AHWvqp1DAzeZw="
+        }
+      ]
+    },
+    {
+      "Route": "img/7.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\7.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "149485"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"gyx1fh7XezSHWqEAmo/PijCigrUWlxJXCwU6CLi+WpI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 13:36:58 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-gyx1fh7XezSHWqEAmo/PijCigrUWlxJXCwU6CLi+WpI="
+        }
+      ]
+    },
+    {
+      "Route": "img/7.l7r1qzrw8l.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\7.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "917526"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"/0lVkOgLTaj8G2QIQDVSvn3K+Jhp+UEXH34puHXQZaE=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 13:20:30 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "l7r1qzrw8l"
+        },
+        {
+          "Name": "label",
+          "Value": "img/7.webp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-/0lVkOgLTaj8G2QIQDVSvn3K+Jhp+UEXH34puHXQZaE="
+        }
+      ]
+    },
+    {
+      "Route": "img/7.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\7.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "917526"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"/0lVkOgLTaj8G2QIQDVSvn3K+Jhp+UEXH34puHXQZaE=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 13:20:30 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-/0lVkOgLTaj8G2QIQDVSvn3K+Jhp+UEXH34puHXQZaE="
+        }
+      ]
+    },
+    {
+      "Route": "img/7.xz7kib9mtr.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\7.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "149485"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"gyx1fh7XezSHWqEAmo/PijCigrUWlxJXCwU6CLi+WpI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 13:36:58 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "xz7kib9mtr"
+        },
+        {
+          "Name": "label",
+          "Value": "img/7.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-gyx1fh7XezSHWqEAmo/PijCigrUWlxJXCwU6CLi+WpI="
+        }
+      ]
+    },
+    {
+      "Route": "img/7711f560-e56a-4f66-b548-1ccc1c1f70bb.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\7711f560-e56a-4f66-b548-1ccc1c1f70bb.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "224"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"bijDPZ5I1hk59QFo75PtZGVEqUZ2sgelbIml4A0JixQ=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 13:18:38 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-bijDPZ5I1hk59QFo75PtZGVEqUZ2sgelbIml4A0JixQ="
+        }
+      ]
+    },
+    {
+      "Route": "img/7711f560-e56a-4f66-b548-1ccc1c1f70bb.qxr4qu7v7f.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\7711f560-e56a-4f66-b548-1ccc1c1f70bb.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "224"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"bijDPZ5I1hk59QFo75PtZGVEqUZ2sgelbIml4A0JixQ=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 13:18:38 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "qxr4qu7v7f"
+        },
+        {
+          "Name": "label",
+          "Value": "img/7711f560-e56a-4f66-b548-1ccc1c1f70bb.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-bijDPZ5I1hk59QFo75PtZGVEqUZ2sgelbIml4A0JixQ="
+        }
+      ]
+    },
+    {
+      "Route": "img/8.6hnf55yj22.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\8.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "197360"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ZqKG+VlvyknWrbWrI41IZnl+CzR9qIJCckEs2shL/G0=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 13:37:27 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "6hnf55yj22"
+        },
+        {
+          "Name": "label",
+          "Value": "img/8.webp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-ZqKG+VlvyknWrbWrI41IZnl+CzR9qIJCckEs2shL/G0="
+        }
+      ]
+    },
+    {
+      "Route": "img/8.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\8.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "327011"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"BRFNiAKSu3TJOFrgYleeW7H/D5jSCzhGgrMWrbtq7oI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 14:23:37 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-BRFNiAKSu3TJOFrgYleeW7H/D5jSCzhGgrMWrbtq7oI="
+        }
+      ]
+    },
+    {
+      "Route": "img/8.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\8.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "197360"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ZqKG+VlvyknWrbWrI41IZnl+CzR9qIJCckEs2shL/G0=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 13:37:27 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-ZqKG+VlvyknWrbWrI41IZnl+CzR9qIJCckEs2shL/G0="
+        }
+      ]
+    },
+    {
+      "Route": "img/8.z6c1vr3sss.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\8.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "327011"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"BRFNiAKSu3TJOFrgYleeW7H/D5jSCzhGgrMWrbtq7oI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 14:23:37 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "z6c1vr3sss"
+        },
+        {
+          "Name": "label",
+          "Value": "img/8.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-BRFNiAKSu3TJOFrgYleeW7H/D5jSCzhGgrMWrbtq7oI="
+        }
+      ]
+    },
+    {
+      "Route": "img/9.0zqo7bxx14.jpeg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\9.jpeg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "350217"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"dJ4dNxPBjWmOhYwAo8q+qS3jgGbuDefhwcK4GU66FdM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 13:38:09 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "0zqo7bxx14"
+        },
+        {
+          "Name": "label",
+          "Value": "img/9.jpeg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-dJ4dNxPBjWmOhYwAo8q+qS3jgGbuDefhwcK4GU66FdM="
+        }
+      ]
+    },
+    {
+      "Route": "img/9.8eqwapn5lf.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\9.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "550978"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"YLRLGvHJmne5F5IzY++g4LS9kKO+3MauEygkKFb+Y4M=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 14:23:56 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "8eqwapn5lf"
+        },
+        {
+          "Name": "label",
+          "Value": "img/9.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-YLRLGvHJmne5F5IzY++g4LS9kKO+3MauEygkKFb+Y4M="
+        }
+      ]
+    },
+    {
+      "Route": "img/9.jpeg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\9.jpeg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "350217"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"dJ4dNxPBjWmOhYwAo8q+qS3jgGbuDefhwcK4GU66FdM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 13:38:09 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-dJ4dNxPBjWmOhYwAo8q+qS3jgGbuDefhwcK4GU66FdM="
+        }
+      ]
+    },
+    {
+      "Route": "img/9.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\9.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "550978"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"YLRLGvHJmne5F5IzY++g4LS9kKO+3MauEygkKFb+Y4M=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 14:23:56 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-YLRLGvHJmne5F5IzY++g4LS9kKO+3MauEygkKFb+Y4M="
+        }
+      ]
+    },
+    {
+      "Route": "img/9.qf9tf5epn5.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\9.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "220996"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Bpic1cHWHq10T5mHjOFk3ux3Vmb41XO7yYohfXXiSts=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 13:37:48 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "qf9tf5epn5"
+        },
+        {
+          "Name": "label",
+          "Value": "img/9.webp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-Bpic1cHWHq10T5mHjOFk3ux3Vmb41XO7yYohfXXiSts="
+        }
+      ]
+    },
+    {
+      "Route": "img/9.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\9.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "220996"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Bpic1cHWHq10T5mHjOFk3ux3Vmb41XO7yYohfXXiSts=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 24 Nov 2025 13:37:48 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-Bpic1cHWHq10T5mHjOFk3ux3Vmb41XO7yYohfXXiSts="
+        }
+      ]
+    },
+    {
+      "Route": "img/алтай.8boa216690.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\алтай.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "257198"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"bKAh90QEUB6O2mHoX/b55cpJO6nHKS0XSogGrbdXBNc=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 05:05:32 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "8boa216690"
+        },
+        {
+          "Name": "label",
+          "Value": "img/алтай.webp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-bKAh90QEUB6O2mHoX/b55cpJO6nHKS0XSogGrbdXBNc="
+        }
+      ]
+    },
+    {
+      "Route": "img/алтай.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\алтай.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "257198"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"bKAh90QEUB6O2mHoX/b55cpJO6nHKS0XSogGrbdXBNc=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 05:05:32 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-bKAh90QEUB6O2mHoX/b55cpJO6nHKS0XSogGrbdXBNc="
+        }
+      ]
+    },
+    {
+      "Route": "img/кавказ.6mfsnmxngy.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\кавказ.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "194890"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"8mJDs//XMFbL6IC94gSxwtkYAQ+Oh2S9gy61n1ExlOg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 09:12:03 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "6mfsnmxngy"
+        },
+        {
+          "Name": "label",
+          "Value": "img/кавказ.webp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-8mJDs//XMFbL6IC94gSxwtkYAQ+Oh2S9gy61n1ExlOg="
+        }
+      ]
+    },
+    {
+      "Route": "img/кавказ.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\кавказ.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "194890"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"8mJDs//XMFbL6IC94gSxwtkYAQ+Oh2S9gy61n1ExlOg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 09:12:03 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-8mJDs//XMFbL6IC94gSxwtkYAQ+Oh2S9gy61n1ExlOg="
+        }
+      ]
+    },
+    {
+      "Route": "img/карелия.n0ckm36gpg.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\карелия.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "309722"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"15vpcmwrrG0pThLC2t6sVYh+AVoAZU7rQEvfvsGO1w4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 05:06:09 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "n0ckm36gpg"
+        },
+        {
+          "Name": "label",
+          "Value": "img/карелия.webp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-15vpcmwrrG0pThLC2t6sVYh+AVoAZU7rQEvfvsGO1w4="
+        }
+      ]
+    },
+    {
+      "Route": "img/карелия.webp",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\карелия.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "309722"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"15vpcmwrrG0pThLC2t6sVYh+AVoAZU7rQEvfvsGO1w4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 05:06:09 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-15vpcmwrrG0pThLC2t6sVYh+AVoAZU7rQEvfvsGO1w4="
+        }
+      ]
+    },
+    {
+      "Route": "img/bb91e4ed-3893-4897-b73c-dfbbcda98cad.4j00hfyp7u.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\bb91e4ed-3893-4897-b73c-dfbbcda98cad.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "39215"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"UFDJvF8c/nmZY0uy17laoZwwflXhCWRohle8ySSk1uo=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 13:01:20 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "4j00hfyp7u"
+        },
+        {
+          "Name": "label",
+          "Value": "img/bb91e4ed-3893-4897-b73c-dfbbcda98cad.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-UFDJvF8c/nmZY0uy17laoZwwflXhCWRohle8ySSk1uo="
+        }
+      ]
+    },
+    {
+      "Route": "img/bb91e4ed-3893-4897-b73c-dfbbcda98cad.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\bb91e4ed-3893-4897-b73c-dfbbcda98cad.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "39215"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"UFDJvF8c/nmZY0uy17laoZwwflXhCWRohle8ySSk1uo=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 13:01:20 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-UFDJvF8c/nmZY0uy17laoZwwflXhCWRohle8ySSk1uo="
+        }
+      ]
+    },
+    {
+      "Route": "img/d494031a-cf4e-4e0f-8e6f-96d5bfe8b292.4j00hfyp7u.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\d494031a-cf4e-4e0f-8e6f-96d5bfe8b292.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "39215"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"UFDJvF8c/nmZY0uy17laoZwwflXhCWRohle8ySSk1uo=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 30 Mar 2026 12:00:44 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "4j00hfyp7u"
+        },
+        {
+          "Name": "label",
+          "Value": "img/d494031a-cf4e-4e0f-8e6f-96d5bfe8b292.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-UFDJvF8c/nmZY0uy17laoZwwflXhCWRohle8ySSk1uo="
+        }
+      ]
+    },
+    {
+      "Route": "img/d494031a-cf4e-4e0f-8e6f-96d5bfe8b292.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\d494031a-cf4e-4e0f-8e6f-96d5bfe8b292.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "39215"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"UFDJvF8c/nmZY0uy17laoZwwflXhCWRohle8ySSk1uo=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 30 Mar 2026 12:00:44 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-UFDJvF8c/nmZY0uy17laoZwwflXhCWRohle8ySSk1uo="
+        }
+      ]
+    },
+    {
+      "Route": "img/default.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\default.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "224"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"bijDPZ5I1hk59QFo75PtZGVEqUZ2sgelbIml4A0JixQ=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 11:16:07 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-bijDPZ5I1hk59QFo75PtZGVEqUZ2sgelbIml4A0JixQ="
+        }
+      ]
+    },
+    {
+      "Route": "img/default.qxr4qu7v7f.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\default.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "224"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"bijDPZ5I1hk59QFo75PtZGVEqUZ2sgelbIml4A0JixQ=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 29 Mar 2026 11:16:07 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "qxr4qu7v7f"
+        },
+        {
+          "Name": "label",
+          "Value": "img/default.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-bijDPZ5I1hk59QFo75PtZGVEqUZ2sgelbIml4A0JixQ="
+        }
+      ]
+    },
+    {
+      "Route": "img/f8cc1bc1-0beb-454a-bcb0-39031818f5b2.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\f8cc1bc1-0beb-454a-bcb0-39031818f5b2.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "224"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"bijDPZ5I1hk59QFo75PtZGVEqUZ2sgelbIml4A0JixQ=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 06 Apr 2026 12:17:34 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-bijDPZ5I1hk59QFo75PtZGVEqUZ2sgelbIml4A0JixQ="
+        }
+      ]
+    },
+    {
+      "Route": "img/f8cc1bc1-0beb-454a-bcb0-39031818f5b2.qxr4qu7v7f.jpg",
+      "AssetFile": "E:\\Универ\\4 Курс\\Технологии сети интернет\\Сайт\\MyTourSite\\wwwroot\\img\\f8cc1bc1-0beb-454a-bcb0-39031818f5b2.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "224"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"bijDPZ5I1hk59QFo75PtZGVEqUZ2sgelbIml4A0JixQ=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 06 Apr 2026 12:17:34 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "qxr4qu7v7f"
+        },
+        {
+          "Name": "label",
+          "Value": "img/f8cc1bc1-0beb-454a-bcb0-39031818f5b2.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-bijDPZ5I1hk59QFo75PtZGVEqUZ2sgelbIml4A0JixQ="
+        }
+      ]
+    }
+  ]
+}
